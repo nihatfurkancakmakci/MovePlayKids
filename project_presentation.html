@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovePlay Kids - Proje Anlatım Canvası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f093fb;
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --success: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(79, 172, 254, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(240, 147, 251, 0.15), transparent 25%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        .canvas-container {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            text-shadow: 0 0 40px rgba(79, 172, 254, 0.3);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            text-align: center;
+            border-radius: 16px;
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Teknoloji Listesi Stilleri */
+        .tech-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .tech-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: scale(1.02);
+        }
+
+        .tech-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .tech-category {
+            font-size: 0.8rem;
+            background: rgba(240, 147, 251, 0.2);
+            color: var(--accent);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .tech-reason {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .tech-reason::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .tech-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Adımlar Stili */
+        .step-list {
+            list-style: none;
+            position: relative;
+        }
+
+        .step-list::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-item::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .step-item:hover::before {
+            transform: scale(1.5);
+        }
+
+        .step-item h3 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+        
+        .span-full {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 992px) {
+            .span-2 {
+                grid-column: span 1;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas-container">
+        <header>
+            <h1>MovePlay Kids</h1>
+            <p class="subtitle">Çocuklar için İnteraktif, Eğitici ve Fiziksel Aktivite Odaklı AR Uygulaması</p>
+        </header>
+
+        <div class="grid-layout">
+            
+            <!-- Proje Özeti -->
+            <div class="card span-full">
+                <div class="card-icon">🎯</div>
+                <h2>Proje Özeti ve Amacı</h2>
+                <p><strong>Problem:</strong> Çocukların tablet ve telefon ekranlarını hareketsiz bir şekilde, saatlerce oturarak kullanması fiziksel gelişimlerini olumsuz etkilemektedir.</p>
+                <p><strong>Çözüm (MovePlay Kids):</strong> Cihaz kamerasını ve yapay zeka destekli hareket algılama teknolojilerini kullanarak, çocukları ayağa kalkmaya ve hareket etmeye teşvik eden bir oyun ekosistemi. Çocuklar ekrandaki nesnelerle kendi vücut hareketleriyle (zıplama, el sallama, eğilme) veya çevrelerindeki gerçek nesnelerle (örneğin kameraya bir top gösterme) etkileşime girerler.</p>
+                <p><strong>Öne Çıkan Kurallar:</strong> COPPA/KVKK uyumlu tam gizlilik (kamera verisi sunucuya gitmez, cihazda işlenir), Offline-First (internetsiz çalışma), ve 4-10 yaş grubu için güvenli filtreleme.</p>
+            </div>
+
+            <!-- Kullanılan Teknolojiler ve Gerekçeleri (Hoca İçin Detaylı Kısım) -->
+            <div class="card span-full">
+                <div class="card-icon">🧠</div>
+                <h2>Kullanılan Teknolojiler ve Tercih Nedenleri</h2>
+                <p style="margin-bottom: 20px;">Projenin mimarisi oluşturulurken yüksek performans, offline çalışabilirlik ve çocuk güvenliği ön planda tutulmuştur. İşte seçilen teknolojiler ve akademik/teknik gerekçeleri:</p>
+                
+                <div class="grid-layout" style="gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">Kotlin</span>
+                            <span class="tech-category">Ana Dil</span>
+                        </div>
+                        <div class="tech-reason">Android Native, Coroutine Desteği ve Null-Safety</div>
+                        <div class="tech-detail">Java'ya kıyasla NullPointerException (NPE) hatalarını derleme zamanında önler. Coroutine'ler sayesinde AR ve Kamera işlemlerinde ana iş parçacığını (Main Thread) bloklamadan yüksek performanslı asenkron programlama sağlar.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">Jetpack Compose</span>
+                            <span class="tech-category">UI Framework</span>
+                        </div>
+                        <div class="tech-reason">Declarative (Bildirimsel) UI ve 60fps Çizim</div>
+                        <div class="tech-detail">XML tabanlı eski UI sisteminin aksine, state (durum) değiştikçe arayüzü otomatik günceller. Oyun içindeki zengin animasyonları ve "Compose Canvas" ile özel 2D oyun grafiklerini yüksek performansla (sıfır bridge overhead) çizebilmek için tercih edilmiştir.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">MediaPipe Tasks SDK & ML Kit</span>
+                            <span class="tech-category">Yapay Zeka (CV)</span>
+                        </div>
+                        <div class="tech-reason">On-Device (Cihaz İçi) Offline İşleme ve GPU Hızlandırma</div>
+                        <div class="tech-detail">Çocukların görüntülerini bir sunucuya göndermek büyük bir gizlilik (KVKK) ihlalidir. Bu nedenle tüm vücut (Pose), el (Hand) takibi ve nesne tanıma (Object Detection) işlemleri internetsiz, doğrudan cihazın GPU'su (TFLite GPU Delegate) kullanılarak anlık (<100ms gecikme) yapılmaktadır.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">CameraX</span>
+                            <span class="tech-category">Kamera Altyapısı</span>
+                        </div>
+                        <div class="tech-reason">Lifecycle-Aware ve Frame Analiz Desteği</div>
+                        <div class="tech-detail">Kameranın açılıp kapanması uygulamanın yaşam döngüsüne (Lifecycle) bağlanmıştır. Böylece arka plana atıldığında kamera çökmez. Ayrıca "ImageAnalysis" use-case'i sayesinde kameradan gelen her bir kare doğrudan MediaPipe'a hızlıca aktarılabilmektedir.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">MVVM + StateFlow + Hilt</span>
+                            <span class="tech-category">Mimari & DI</span>
+                        </div>
+                        <div class="tech-reason">Temiz Mimari ve Sürdürülebilirlik</div>
+                        <div class="tech-detail">Model-View-ViewModel (MVVM) ile UI ve iş mantığı ayrılmıştır. Veri akışı modern StateFlow ile sağlanır. Dagger Hilt ise Dependency Injection (Bağımlılık Enjeksiyonu) yaparak sınıfların test edilebilirliğini ve modülerliğini artırır.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">Room Database & DataStore</span>
+                            <span class="tech-category">Lokal Veritabanı</span>
+                        </div>
+                        <div class="tech-reason">Tip Güvenli ORM ve Asenkron Kayıt</div>
+                        <div class="tech-detail">Çocukların oynadığı oyunların süreleri, skorları ve keşfedilen nesneler SQLite tabanlı Room ile saklanır. Ayarlar ve kullanıcı tercihleri ise eski SharedPreferences yerine, daha güvenli ve Coroutine tabanlı olan DataStore ile yönetilir.</div>
+                    </div>
+
+                    <div class="tech-item">
+                        <div class="tech-header">
+                            <span class="tech-name">TextToSpeech API & SoundPool</span>
+                            <span class="tech-category">İşitsel Deneyim</span>
+                        </div>
+                        <div class="tech-reason">Düşük Gecikmeli Ses ve Platform Native TTS</div>
+                        <div class="tech-detail">Hedef kitle (4-10 yaş) okuma bilemeyebileceği için UI metinleri minimumda tutulmuş, her etkileşim için Android'in kendi TextToSpeech servisiyle Türkçe sesli yönlendirmeler eklenmiştir. Anlık oyun sesleri (balon patlaması vb.) gecikmesiz çalması için SoundPool kullanılmıştır.</div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Geliştirme Adımları -->
+            <div class="card span-full">
+                <div class="card-icon">🛤️</div>
+                <h2>Geliştirme Sürecinde Atılan Adımlar (Loglara Göre)</h2>
+                <ul class="step-list">
+                    <li class="step-item">
+                        <h3>Faz 1: Proje Temellerinin ve Mimarisinin Kurulması</h3>
+                        <p>Kotlin, Jetpack Compose ve Hilt DI kullanılarak modern Android MVVM mimarisi ayağa kaldırıldı. Yerel veritabanı (Room) kurularak çocukların aktivitelerini takip etmek üzere tablo (Entity) ve DAO/Repository katmanları hazırlandı.</p>
+                    </li>
+                    <li class="step-item">
+                        <h3>Faz 2: Kamera ve AR Altyapısı Entegrasyonu</h3>
+                        <p>Cihaz kamerasına erişim için CameraX entegre edildi. MediaPipe ve Google ML Kit kullanılarak "Hareket Takibi" ve "Nesne Tanıma" motorları cihaza eklendi. TFLite modelleri konfigüre edildi.</p>
+                    </li>
+                    <li class="step-item">
+                        <h3>Faz 3: Nesne Tanıma Performansının İyileştirilmesi (Optimizasyon)</h3>
+                        <p>Sınıflandırma güvenilirlik eşikleri (confidence threshold) artırılarak yanlış nesne tespitlerinin önüne geçildi. Nesne taraması esnasında ekranda oluşan arayüz titremeleri (UI flickering) giderildi. Algılama geri bildirimleri animasyonlu bilgi kartlarıyla senkronize edildi.</p>
+                    </li>
+                    <li class="step-item">
+                        <h3>Faz 4: Güvenlik Filtreleri ve Çökme Çözümleri (Crash Fixes)</h3>
+                        <p>AR oyun sahneleri arası geçişlerde yaşanan kamera gezinme çökmeleri (AR Navigation Crash) tespit edildi ve Camera Lifecycle düzeltilerek AR motorunun güvenli şekilde kapatılması sağlandı. Ev içi zararlı/tehlikeli aletlere karşı (bıçak, çakmak vb.) "Güvenlik Filtresi" eklendi.</p>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const elements = document.querySelectorAll('.card, .tech-item');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 100 * (index + 1));
+            });
+        });
+    </script>
+</body>
+</html>

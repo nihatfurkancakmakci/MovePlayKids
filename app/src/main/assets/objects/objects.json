@@ -1,0 +1,2549 @@
+﻿[
+    {
+        "id":  "pillow",
+        "labelEn":  "pillow",
+        "labelTr":  "yastık",
+        "descriptionTr":  "Yastıklar yumuşak ve rahat! Uyurken başımızı koyarız.",
+        "funFact":  "Eski Mısırlılar yastık olarak taş kullanırlardı!",
+        "category":  "TEXTILE",
+        "activities":  [
+                           {
+                               "id":  "pillow_fort",
+                               "title":  "Yastık Kalesi yapalım mı",
+                               "description":  "Yastıklardan muhteşem bir kale inşa et!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Evin en büyük yastıklarını topla!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Ne kadar çok yastık o kadar büyük kale!"
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Yastıkları yan yana dik olarak diz — kale duvarlarını yap!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En büyük yastığı tepesine koy — bu senin kulenin!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Battaniye kullanırsan çatı da yapabilirsin!"
+                                             },
+                                             {
+                                                 "order":  3,
+                                                 "instruction":  "Kalenin içine gir ve onu koru! Sen şimdi bir şövalye!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           },
+                           {
+                               "id":  "pillow_throw",
+                               "title":  "Yastık fırlatma yarışması yapalım mı",
+                               "description":  "Yastıkları hedefe fırlat!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Yere bir hedef çiz — ya da bir kap koy!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "3 adım geri git ve yastığı hedefe fırlat!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Her isabette bir adım daha uzağa çekil!",
+                                                 "durationSeconds":  120,
+                                                 "tip":  "Ne kadar uzaktan isabete getirebilirsin?"
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Yastıklar uyurken başımızı koyarak rahat uyumamızı sağlar."
+    },
+    {
+        "id":  "cup",
+        "labelEn":  "cup",
+        "labelTr":  "bardak",
+        "descriptionTr":  "Bardaklar içeceklerimizi tutmamıza yarar. Çeşit çeşit olabilirler!",
+        "funFact":  "İlk bardaklar yaklaşık 6000 yıl önce balçıktan yapılmıştır!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "cup_tower",
+                               "title":  "Bardak kulesi kuralım mı",
+                               "description":  "Bardakları üst üste diz, ne kadar yüksek yapabilirsin?",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Evdeki plastik ya da kağıt bardakları topla!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "İlk bardağı yere koy. Üstüne dikkatli bir bardak daha ekle!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Nefesini tut, çok dikkatli ol!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kaç bardak üst üste koyabiliyorsun? Say bakalım!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Bardaklarla su, süt, çay gibi içeceklerimizi içeriz!"
+    },
+    {
+        "id":  "book",
+        "labelEn":  "book",
+        "labelTr":  "kitap",
+        "descriptionTr":  "Kitaplar bizi farklı dünyalara götürür. Her kitap yeni bir macera!",
+        "funFact":  "Dünyada her yıl yaklaşık 2 milyon yeni kitap basılıyor!",
+        "category":  "STATIONERY",
+        "activities":  [
+                           {
+                               "id":  "book_story",
+                               "title":  "Kendi hikayeni yazar mısın",
+                               "description":  "Bir kahraman uydur ve maceralarını anlat!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  20,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir kahraman seç! İnsan mı, hayvan mı, robot mu?",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kahramanın adı ne? Nerede yaşıyor? Bir problem var!",
+                                                 "durationSeconds":  90,
+                                                 "tip":  "Ne kadar saçma olursa o kadar eğlenceli!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kahraman problemi nasıl çözüyor? Sona kadar anlat!",
+                                                 "durationSeconds":  180
+                                             },
+                                             {
+                                                 "order":  3,
+                                                 "instruction":  "Hikayeni yüksek sesle anlat! Sesini değiştirmeyi unut ma!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Kitaplar bize yeni şeyler öğretir ve hayal dünyamızı zenginleştirir."
+    },
+    {
+        "id":  "bottle",
+        "labelEn":  "bottle",
+        "labelTr":  "şişe",
+        "descriptionTr":  "Şişeler sıvıları taşımak için kullanılır. Şekilleri çok çeşitlidir!",
+        "funFact":  "Plastik bir şişe doğada bozulmak için yaklaşık 450 yıl bekler!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "bottle_bowling",
+                               "title":  "Şişe bowling oynayalım mı",
+                               "description":  "Şişeleri diz, topla devirel!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "6 şişeyi üçgen şeklinde diz! İçlerine biraz su koy ki devrilmesin!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "3 metre uzağa git. Bir top ya da çorap topu al!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Topu yuvarlat ve kaç şişe devirdiğini say!",
+                                                 "durationSeconds":  120,
+                                                 "tip":  "Tam ortayı hedefle!"
+                                             }
+                                         ]
+                           }
+                       ],
+        "triggerGame":  {
+                            "gameId":  "balloon_pop",
+                            "promptTr":  "Waaw, bir şişe! Balon patlatma oyununu oynamak ister misin?",
+                            "confirmLabel":  "Oynayalım! 🎈"
+                        },
+        "whatItDoesTr":  "Şişeler içindeki sıvıları dökmeden taşımamızı sağlar."
+    },
+    {
+        "id":  "chair",
+        "labelEn":  "chair",
+        "labelTr":  "sandalye",
+        "descriptionTr":  "Sandalyeler oturmak için kullanılır ama çok daha eğlenceli şeyler de yapılabilir!",
+        "funFact":  "İlk sandalyeler yaklaşık 4000 yıl önce Eski Mısır\u0027da kullanılmıştır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "chair_obstacle",
+                               "title":  "Sandalye engel parkuru yapalım mı",
+                               "description":  "Sandalyelerle harika bir engel yolu oluştur!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  20,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Birkaç sandalyeyi sıra oluşturacak şekilde yerleştir!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Sandalyelerin altından emekleyerek geç!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Arkana bakmadan geçmeye çalış!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi sandalyelerin etrafında koşarak slalom yap!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  3,
+                                                 "instruction":  "Parkuru ne kadar hızlı tamamlayabiliyorsun? Kendini sürele!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Sandalyeler yemek yerken, ders çalışırken oturmamızı sağlar."
+    },
+    {
+        "id":  "cell phone",
+        "labelEn":  "cell phone",
+        "labelTr":  "cep telefonu",
+        "descriptionTr":  "Cep telefonları iletişim kurmamıza ve öğrenmemize yardımcı olur.",
+        "funFact":  "İlk cep telefonu 1973 yılında icat edildi ve 1 kilo ağırlığındaydı!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "phone_dance",
+                               "title":  "Dans müzik yarışması yapalım mı",
+                               "description":  "Telefonda müzik aç ve en yaratıcı dansı yap!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Telefondan en sevdiğin müziği aç!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "30 saniye boyunca hiç durmadan dans et!",
+                                                 "durationSeconds":  30,
+                                                 "tip":  "Ne kadar saçma hareketler yaparsan o kadar iyi!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi yavaş müzik aç ve ağır çekim dans et!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Cep telefonlarıyla arayabilir, mesaj gönderebilir ve oyun oynayabiliriz!"
+    },
+    {
+        "id":  "person",
+        "labelEn":  "person",
+        "labelTr":  "kişi",
+        "descriptionTr":  "Merhaba! Bir kişi gördüm!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "person_mirror",
+                               "title":  "Ayna oyunu oynayalım mı",
+                               "description":  "Karşındakinin hareketlerini ayna gibi taklit et!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Karşındaki kişiyle yüz yüze dur!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "O ne yaparsa sen de aynısını yap — ayna gibi!",
+                                                 "durationSeconds":  120,
+                                                 "tip":  "Gülümsemek daha da zor olur!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi roller değiştirin! Sen hareketi yap, o taklit etsin!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "triggerGame":  {
+                            "gameId":  "balloon_pop",
+                            "promptTr":  "Harika! Balon patlatma oyununu oynamak ister misin? Ellerini hareket ettir!",
+                            "confirmLabel":  "Oynayalım! 🎈"
+                        },
+        "whatItDoesTr":  "İnsanlar düşünebilen, konuşabilen ve birbirlerine yardım eden canlılardır!"
+    },
+    {
+        "id":  "laptop",
+        "labelEn":  "laptop",
+        "labelTr":  "dizüstü bilgisayar",
+        "descriptionTr":  "Bilgisayarlar öğrenmemize ve keşfetmemize yardımcı olur!",
+        "funFact":  "İlk dizüstü bilgisayar 1982 yılında yapıldı ve yaklaşık 5 kilo ağırlığındaydı!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "laptop_robot",
+                               "title":  "Robot gibi konuşalım mı",
+                               "description":  "Bilgisayar gibi mekanik seslerle konuş!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Beep boop! Robot moduna geç! Her kelimeden sonra \u0027bip\u0027 de!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Robot sesi çıkararak kendini tanıt! Adın ne, ne yaparsın?",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Kolu da robotik hareket ettirmeyi unut ma!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Bir robot komutu ver: \u0027Dans et! Zıpla! Dön!\u0027",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Bilgisayarlar ödev yapmamıza, resim çizmemize ve video izlememize yardımcı olur!"
+    },
+    {
+        "id":  "teddy bear",
+        "labelEn":  "teddy bear",
+        "labelTr":  "oyuncak ayı",
+        "descriptionTr":  "Oyuncak ayılar en iyi arkadaşlardır! Sıcak ve sevimlidirler.",
+        "funFact":  "İlk oyuncak ayılar 1902 yılında yapıldı ve adını ABD Başkanı Teddy Roosevelt\u0027ten aldı!",
+        "category":  "TOY",
+        "activities":  [
+                           {
+                               "id":  "bear_hospital",
+                               "title":  "Oyuncak hastanesi açalım mı",
+                               "description":  "Oyuncakların doktoru ol!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bütün hasta oyuncakları getir! Sıra ile muayene beklesinler!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Her oyuncağı muayene et: Nereleri ağrıyor? Nasıl tedavi edilir?",
+                                                 "durationSeconds":  120,
+                                                 "tip":  "En çılgın hastalıkları icat edebilirsin!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "İyi olan oyuncaklara sağlık diploması ver! Kağıda çizebilirsin!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Oyuncak ayılar sarıldıkça bizi mutlu eden yumuşacık arkadaşlardır!",
+        "triggerGame":  {
+                            "gameId":  "balloon_pop",
+                            "promptTr":  "Oyuncak arkadaşın izlerken balon patlatalım mı?",
+                            "confirmLabel":  "Oynayalım! 🎈"
+                        }
+    },
+    {
+        "id":  "ball",
+        "labelEn":  "sports ball",
+        "labelTr":  "top",
+        "descriptionTr":  "Top oyunları eğlenceli ve sağlıklıdır! Hareket etmek harika!",
+        "funFact":  "Futbol topları yaklaşık 32 parçadan oluşur!",
+        "category":  "TOY",
+        "activities":  [
+                           {
+                               "id":  "ball_juggle",
+                               "title":  "Jonglörlük deneyelim mi",
+                               "description":  "Topları havada tutmayı öğren!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "HARD",
+                               "ageRange":  {
+                                                "first":  6,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Tek topla başla. Sağ elden sol ele fırlat!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Gözünle topu takip et!"
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Ritmi bul: fırlat, yakala, fırlat, yakala!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi iki topla dene! Birini fırlatırken diğerini tut!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "triggerGame":  {
+                            "gameId":  "soccer_shot",
+                            "promptTr":  "Harika bir top! Futbol oyunu oynamak ister misin?",
+                            "confirmLabel":  "Gol Atalım! ⚽"
+                        },
+        "whatItDoesTr":  "Toplar yuvarlanır, zıplar ve sekebilir! Futbol, basketbol hepsinde top kullanılır!"
+    },
+    {
+        "id":  "mouse",
+        "labelEn":  "mouse",
+        "labelTr":  "fare",
+        "descriptionTr":  "Bilgisayar faresi ekranda gezinmemizi sağlar! Küçük ama çok işlevli.",
+        "funFact":  "İlk bilgisayar faresi 1964 yılında ahşaptan yapılmıştır!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "mouse_robot",
+                               "title":  "Robot kontrolcüsü yapalım mı",
+                               "description":  "Fareyi hayali bir robotu kontrol etmek için kullan!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Fareyi al, hayal et: Bu artık bir robot kumandası!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Fareyi sağa hareket ettir: Robot sağa gitsin! Sola: sola gitsin!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Sesli efekt çıkarmayı unutma: viiin viiin!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Orta tuşa bas: Robot zıpladı! Sağ tuş: Lazer ateşledi!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Bilgisayar faresi ekranda ok işaretini hareket ettirmemize yarar!"
+    },
+    {
+        "id":  "keyboard",
+        "labelEn":  "keyboard",
+        "labelTr":  "klavye",
+        "descriptionTr":  "Klavyeler bilgisayara yazı yazmamızı sağlar. Her tuşun özel bir görevi var!",
+        "funFact":  "Standart klavyelerde 104 tuş bulunur!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "keyboard_piano",
+                               "title":  "Klavye piyano çalalım mı",
+                               "description":  "Klavyeyi piyano gibi kullan!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Klavyenin önüne geç, parmak çalıştırma zamanı!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Her tuşa bastığında farklı bir nota çıktığını hayal et!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Ağır tuşlara bas: bu davul! Hafif tuşlar: flüt!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En sevdiğin şarkıyı tuşlarla çalmaya çalış!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Klavye tuşlarına basarak bilgisayara yazı yazarız."
+    },
+    {
+        "id":  "box",
+        "labelEn":  "box",
+        "labelTr":  "kutu",
+        "descriptionTr":  "Kutular eşyaları düzenli tutmamıza yardımcı olur. Ama çok daha eğlenceli şeyler yapılabilir!",
+        "funFact":  "Karton kutular ilk kez 1817 yılında icat edildi!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "box_castle",
+                               "title":  "Karton kale inşa edelim mi",
+                               "description":  "Kutulardan muhteşem bir kale yap!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  20,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Tüm boş kutuları topla, ne kadar büyük yapabilirsin?",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kutuları üst üste koy, kale duvarlarını oluştur!",
+                                                 "durationSeconds":  90,
+                                                 "tip":  "Büyük kutular alta, küçükler üste!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kalesine pencere aç, kapı yap! Makasla kesebilirsin (büyüklerle birlikte)!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  3,
+                                                 "instruction":  "Kalesine gir, sen artık bir kral ya da kraliçesin!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Kutular eşyalarımızı içine koyarak düzenli tutmamızı sağlar!"
+    },
+    {
+        "id":  "pen",
+        "labelEn":  "pen",
+        "labelTr":  "kalem",
+        "descriptionTr":  "Kalemler düşüncelerimizi kağıda aktarır. Her çizgi bir hikaye!",
+        "funFact":  "Bir tükenmez kalem yaklaşık 3 kilometre çizgi çizebilir!",
+        "category":  "STATIONERY",
+        "activities":  [
+                           {
+                               "id":  "pen_drawing",
+                               "title":  "Sessiz çizim yarışması yapalım mı",
+                               "description":  "Sadece kalem ve hayal gücünle bir dünya yarat!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir kağıt al, kalemini hazırla!",
+                                                 "durationSeconds":  20
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Gözlerini kapat ve aklına gelen ilk şeyi düşün. Gözlerini aç ve çiz!",
+                                                 "durationSeconds":  90,
+                                                 "tip":  "Nasıl çizdiğin değil, ne hayal ettiğin önemli!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi çizdiğine bir isim ver ve hikayesini anlat!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Kalemlerle kağıda yazı yazar, resim çizer ve notlarımızı alırız!"
+    },
+    {
+        "id":  "remote",
+        "labelEn":  "remote",
+        "labelTr":  "uzaktan kumanda",
+        "descriptionTr":  "Uzaktan kumandalar TV ve cihazları kontrol etmemizi sağlar!",
+        "funFact":  "İlk TV kumandası 1956 yılında icat edildi ve kablosuzdu!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "remote_game",
+                               "title":  "Komutan ol oyunu oynayalım mı",
+                               "description":  "Kumanda senin emrinde, tüm evi yönet!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kumandayı al! Bu artık senin komuta wand\u0027ın!",
+                                                 "durationSeconds":  20
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kumandayı bir şeye doğrult ve \u0027Büyü!\u0027 de — o şey dönüşsün!",
+                                                 "durationSeconds":  60,
+                                                 "tip":  "Sandalyeye \u0027uç!\u0027 de, masaya \u0027dans et!\u0027 de!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi sihirli bir yaratık yarat ve ona komut ver!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Kumandayla televizyonu açıp kapatabiliriz ve kanal değiştirebiliriz!"
+    },
+    {
+        "id":  "shoe",
+        "labelEn":  "shoe",
+        "labelTr":  "ayakkabı",
+        "descriptionTr":  "Ayakkabılar ayaklarımızı korur ve bize hız katar!",
+        "funFact":  "Ortalama bir insan hayatı boyunca yaklaşık 100.000 km yürür!",
+        "category":  "CLOTHING",
+        "activities":  [
+                           {
+                               "id":  "shoe_race",
+                               "title":  "Ayakkabı yarışması yapalım mı",
+                               "description":  "En hızlı sen mi yoksa ayakkabın mı?",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Tüm ayakkabıları topla! Hepsi yarışa katılıyor!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Bir başlangıç çizgisi koy. Ayakkabıları dizin!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Her ayakkabıyı fırlat — en uzağa giden kazanır!",
+                                                 "durationSeconds":  90,
+                                                 "tip":  "Dönüş açısını değiştirince daha uzak gidebilir!"
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Ayakkabılar ayaklarımızı soğuktan, sıcaktan ve sert zeminlerden korur!",
+        "triggerGame":  {
+                            "gameId":  "runner",
+                            "promptTr":  "Koşu ayakkabılarını giydin mi? Hadi altın toplama oyunu oynayalım!",
+                            "confirmLabel":  "Koşalım! 🏃"
+                        }
+    },
+    {
+        "id":  "clock",
+        "labelEn":  "clock",
+        "labelTr":  "saat",
+        "descriptionTr":  "Saatler zamanı ölçer. Saniyeler, dakikalar, saatler...",
+        "funFact":  "Dünyanın en hassas saati 300 milyon yılda sadece 1 saniye hata yapar!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "clock_challenge",
+                               "title":  "Zaman yarışması yapalım mı",
+                               "description":  "Saati izle ve zamana karşı yarış!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir görev seç: 10 zıplayabilir misin? Saati izle!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Hazır, başla! En hızlı 10 zıplamayı yap!",
+                                                 "durationSeconds":  30,
+                                                 "tip":  "Nefes alma, rüzgar gibi zıpla!"
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi daha zor: Kaç saniyede 5 mekik çekebilirsin?",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ],
+        "whatItDoesTr":  "Saatler bize şimdi kaç olduğunu söyler. Okula, yemeğe zamanı gösterir!",
+        "triggerGame":  {
+                            "gameId":  "dodge",
+                            "promptTr":  "Zamana karşı yarış! Engelden kaçma oyunu oynamak ister misin?",
+                            "confirmLabel":  "Hadi! ⏰"
+                        }
+    },
+    {
+        "id":  "refrigerator",
+        "labelEn":  "refrigerator",
+        "labelTr":  "buzdolabı",
+        "descriptionTr":  "Buzdolabı yiyeceklerimizi soğuk tutarak bozulmasını engeller!",
+        "whatItDoesTr":  "İçindeki motor soğuk hava üretir ve yiyeceklerin taze kalmasını sağlar.",
+        "funFact":  "İlk buzdolapları buzla çalışırdı, elektrikli buzdolabı 1913 yılında icat edildi!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "fridge_hunt",
+                               "title":  "Buzdolabı dedektifi olalım mı",
+                               "description":  "Buzdolabında neler var keşfet!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Buzdolabını aç ve içindeki 5 farklı yiyeceği say!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "En sevdiğin yiyeceği bul ve neden sevdiğini anlat!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Buzdolabını kapat. İçinde ne vardı hatırlayabilir misin?",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "door",
+        "labelEn":  "door",
+        "labelTr":  "kapı",
+        "descriptionTr":  "Kapılar odaları birbirinden ayırır ve gizliliği sağlar!",
+        "whatItDoesTr":  "Kapıları açıp kapatarak bir odadan diğerine geçebiliriz.",
+        "funFact":  "Dünyadaki en eski kapı yaklaşık 5000 yaşındadır ve İsviçre\u0027de bulunmuştur!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "door_knock",
+                               "title":  "Kapıda ritim oyunu oynayalım mı",
+                               "description":  "Kapıya vuarak ritim tut!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kapıya 3 kez tok tok tok vur!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Şimdi farklı bir ritim dene: tok-tok, tok!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En yaratıcı ritmi sen yap!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "tv",
+        "labelEn":  "television",
+        "labelTr":  "televizyon",
+        "descriptionTr":  "Televizyon görüntü ve ses yayınlayarak bize programlar gösterir!",
+        "whatItDoesTr":  "Televizyonla çizgi film izler, haberleri öğrenir ve müzik dinleyebiliriz.",
+        "funFact":  "İlk televizyonlar siyah beyazdı, renkli TV 1950\u0027lerde icat edildi!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "tv_charades",
+                               "title":  "Sessiz sinema oynayalım mı",
+                               "description":  "Sessiz sinema oyna!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir hayvan seç ama söyleme, taklit et!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Şimdi bir meslek taklit et!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En zor: bir yiyecek taklit et!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "lamp",
+        "labelEn":  "lamp",
+        "labelTr":  "lamba",
+        "descriptionTr":  "Lambalar karanlık yerleri aydınlatır ve görebilmemizi sağlar!",
+        "whatItDoesTr":  "Lamba içindeki ampul elektrikle ışık üretir ve odaları aydınlatır.",
+        "funFact":  "Thomas Edison 1879 yılında ilk pratik ampulü icat etti!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "lamp_shadow",
+                               "title":  "Gölge oyunu yapalım mı",
+                               "description":  "Lamba ile gölge şekilleri yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Lambayı aç ve ellerini duvara doğru tut!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Parmaklarınla bir köpek gölgesi yapmaya çalış!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kendi gölge hayvanını icat et!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "window",
+        "labelEn":  "window",
+        "labelTr":  "pencere",
+        "descriptionTr":  "Pencereler dışarıyı görmemizi ve odaya ışık girmesini sağlar!",
+        "whatItDoesTr":  "Pencerelerden güneş ışığı girer ve taze hava almak için açabiliriz.",
+        "funFact":  "Cam pencereler ilk kez Romalılar tarafından kullanılmıştır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "window_spy",
+                               "title":  "Pencereden keşiflere çıkalım mı",
+                               "description":  "Dışarıda neler görebilirsin?",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Pencereden dışarı bak, 3 farklı renk bul!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Bir kuş ya da hayvan görebiliyor musun?",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Dışarıda gördüklerini bir hikaye olarak anlat!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "coin",
+        "labelEn":  "coin",
+        "labelTr":  "para",
+        "descriptionTr":  "Paralar alışverişin en eski ve önemli araçlarından biridir!",
+        "whatItDoesTr":  "Paralarla market veya oyuncakçı gibi dükkânlardan alışveriş yapabiliriz.",
+        "funFact":  "Dünyanın en eski paraları yaklaşık 2700 yıl önce Lidya\u0027da basılmıştır!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "coin_toss",
+                               "title":  "Yazı tura oynayalım mı",
+                               "description":  "Parayı havaya at!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Parayı al ve havaya fırlatmayı alıştır!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "5 kez at: kaç yazı, kaç tura geldi say!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Tahmin et: şimdiki atışta ne gelecek?",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ],
+        "triggerGame":  {
+                            "gameId":  "runner",
+                            "promptTr":  "Para gördün! Altın toplama oyunu oynamak ister misin?",
+                            "confirmLabel":  "Toplama zamanı! 💰"
+                        }
+    },
+    {
+        "id":  "spoon",
+        "labelEn":  "spoon",
+        "labelTr":  "kaşık",
+        "descriptionTr":  "Kaşıklar yemek yememize yardımcı olan mutfak araçlarıdır!",
+        "whatItDoesTr":  "Kaşıkla çorba içebilir, pilav yiyebilir ve yemekleri karıştırabiliriz.",
+        "funFact":  "Dünyadaki en eski kaşık yaklaşık 20.000 yıllık ve kemikten yapılmış!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "spoon_balance",
+                               "title":  "Kaşık denge oyunu oynayalım mı",
+                               "description":  "Kaşığın üstüne bir şey koyup dengede tut!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kaşığı al ve üstüne küçük bir top koy!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kaşığı dengede tutarak 5 adım yürü!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi hızını artır! Düşürmeden koşabilir misin?",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "bag",
+        "labelEn":  "backpack",
+        "labelTr":  "çanta",
+        "descriptionTr":  "Çantalar eşyalarımızı taşımamıza yardımcı olan çok faydalı aksesuarlardır!",
+        "whatItDoesTr":  "Çantamıza kitap, defter, su şişesi koyar ve okula götürürüz.",
+        "funFact":  "İlk sırt çantaları askerler için tasarlanmıştır!",
+        "category":  "CLOTHING",
+        "activities":  [
+                           {
+                               "id":  "bag_adventure",
+                               "title":  "Macera çantası hazırlayalım mı",
+                               "description":  "Hayali bir macera için çanta hazırla!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Çantanı al! Hayali bir maceraya çıkıyorsun!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Maceran için 5 şey topla ve çantana koy!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi macera hikayeni anlat!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "banana",
+        "labelEn":  "banana",
+        "labelTr":  "muz",
+        "descriptionTr":  "Muzlar tatlı ve besleyici meyvelerdir, bol potasyum içerir!",
+        "whatItDoesTr":  "Muz yiyerek vücudumuza enerji ve vitamin kazandırırız.",
+        "funFact":  "Muzlar aslında bir otun meyvesidir, ağaçta yetişmez!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "fruit_art",
+                               "title":  "Meyve sanatı yapalım mı",
+                               "description":  "Meyvelerle komik suratlar yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir tabak al ve meyveleri üstüne koy!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Meyvelerle bir yüz yap: gözler, burun, ağız!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Meyve sanatını birine göster sonra ye!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "apple",
+        "labelEn":  "apple",
+        "labelTr":  "elma",
+        "descriptionTr":  "Elmalar en sevilen meyvelerden biridir, kırmızı, yeşil ve sarı çeşitleri vardır!",
+        "whatItDoesTr":  "Elma yiyerek vücudumuza vitamin ve lif kazandırırız. Dişlerimizi de temizler!",
+        "funFact":  "Dünyada 7500\u0027den fazla elma çeşidi vardır!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "apple_count",
+                               "title":  "Elma sayma oyunu",
+                               "description":  "Evdeki meyveleri say!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Mutfağa git ve kaç tane meyve olduğunu say!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Meyveleri renklerine göre grupla!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En sevdiğin meyveyi seç ve neden sevdiğini anlat!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "scissors",
+        "labelEn":  "scissors",
+        "labelTr":  "makas",
+        "descriptionTr":  "Makas kağıt ve kumaş kesmek için kullanılan kesici bir araçtır. Dikkatli kullanmalıyız!",
+        "whatItDoesTr":  "Makasla kağıt kesebilir, el işi yapabilir ve şekiller çıkarabiliriz.",
+        "funFact":  "Makas yaklaşık 3500 yıl önce Antik Mısır\u0027da icat edilmiştir!",
+        "category":  "STATIONERY",
+        "activities":  [
+                           {
+                               "id":  "scissors_art",
+                               "title":  "Kağıt kesme sanatı",
+                               "description":  "Kağıttan şekiller kes!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir kağıt ve makas al. Dikkatli ol!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kağıdı katla ve kenarlarından şekiller kes!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kağıdı aç ve ne çıktığını gör! Kar tanesi yapabildin mi?",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "towel",
+        "labelEn":  "towel",
+        "labelTr":  "havlu",
+        "descriptionTr":  "Havlular vücudumuzu kurulamak için kullanılan yumuşak kumaşlardır!",
+        "whatItDoesTr":  "Banyo sonrası, yüzümüzü yıkadıktan sonra havluyla kurulanırız.",
+        "funFact":  "Havlular genellikle pamuktan yapılır çünkü pamuk suyu çok iyi çeker!",
+        "category":  "TEXTILE",
+        "activities":  [
+                           {
+                               "id":  "towel_cape",
+                               "title":  "Süper kahraman pelerini!",
+                               "description":  "Havluyu pelerin yap!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir havlu al ve boynuna bağla - pelerin oldu!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Süper kahramanın kim? İsmini ve gücünü söyle!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Süper kahraman gibi odada koş ve uç!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "car_toy",
+        "labelEn":  "car",
+        "labelTr":  "araba",
+        "descriptionTr":  "Arabalar bizi bir yerden başka bir yere taşıyan harika araçlardır!",
+        "whatItDoesTr":  "Arabalarla okula, markete, tatile gideriz. Motorla çalışır ve tekerlekleri döner!",
+        "funFact":  "Dünyadaki ilk araba 1886 yılında Karl Benz tarafından yapılmıştır!",
+        "category":  "TOY",
+        "activities":  [
+                           {
+                               "id":  "car_race",
+                               "title":  "Araba yarışı!",
+                               "description":  "Oyuncak arabalarla yarış!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "İki oyuncak araba bul!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Bir yarış pisti yap ve arabaları yarıştır!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kazanan arabayı tebrik et!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "plant",
+        "labelEn":  "plant",
+        "labelTr":  "bitki",
+        "descriptionTr":  "Bitkiler güneş ışığını kullanarak büyüyen canlılardır!",
+        "whatItDoesTr":  "Bitkiler havayı temizler, bize oksijen verir ve evimizi güzelleştirir.",
+        "funFact":  "Bitkiler fotosentez yaparak karbondioksiti oksijene çevirir!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "plant_care",
+                               "title":  "Bitki bakıcısı ol!",
+                               "description":  "Bitkini sula ve bakımını yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Evdeki bir bitkiyi bul!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Toprağına dokun - kuru mu ıslak mı?",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Biraz su ver ve yapraklarını temizle!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "toothbrush2",
+        "labelEn":  "toothbrush",
+        "labelTr":  "diş fırçası",
+        "descriptionTr":  "Diş fırçası dişlerimizi temizlememize yardımcı olan önemli bir araçtır!",
+        "whatItDoesTr":  "Her gün sabah ve akşam diş fırçasıyla dişlerimizi fırçalarız.",
+        "funFact":  "İlk diş fırçası 1498 yılında Çin\u0027de domuz kıllarından yapılmıştır!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "brush_song",
+                               "title":  "Diş fırçalama şarkısı!",
+                               "description":  "Şarkı söyleyerek dişlerini fırçala!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  3,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Diş fırçanı al ve macun sür!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Üst dişlerini fırçalarken \u0027yukarı aşağı\u0027 şarkısı söyle!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Alt dişlerini de fırçala ve ağzını çalkala!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "umbrella",
+        "labelEn":  "umbrella",
+        "labelTr":  "şemsiye",
+        "descriptionTr":  "Şemsiyeler bizi yağmurdan ve güneşten koruyan harika araçlardır!",
+        "whatItDoesTr":  "Yağmurlu günlerde şemsiyemizi açarak ıslanmadan yürüyebiliriz.",
+        "funFact":  "Şemsiye 3500 yıl önce Antik Mısır\u0027da güneşten korunmak için icat edilmiştir!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "umbrella_dance",
+                               "title":  "Yağmur dansı!",
+                               "description":  "Şemsiyeyle dans et!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Şemsiyeni al ve aç!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Yağmur yağıyormuş gibi yaparak dans et!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şemsiyeni döndürerek bir şarkı söyle!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "glasses",
+        "labelEn":  "glasses",
+        "labelTr":  "gözlük",
+        "descriptionTr":  "Gözlükler görmemize yardımcı olan veya gözlerimizi koruyan aksesuarlardır!",
+        "whatItDoesTr":  "Bazı insanlar uzağı veya yakını iyi göremez, gözlük onlara net görmeyi sağlar.",
+        "funFact":  "İlk gözlük 1280 yılında İtalya\u0027da icat edilmiştir!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "glasses_spy",
+                               "title":  "Dedektif gözlüğü!",
+                               "description":  "Gözlükle dedektif ol!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Gözlüğünü tak - artık bir dedektifsin!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Odada 5 tane gizli ipucu bul!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Bulduğun ipuçlarıyla bir gizem hikayesi anlat!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "hat",
+        "labelEn":  "hat",
+        "labelTr":  "şapka",
+        "descriptionTr":  "Şapkalar başımızı güneşten ve soğuktan koruyan aksesuarlardır!",
+        "whatItDoesTr":  "Şapkaları güneşli günlerde, kış aylarında veya özel günlerde takarız.",
+        "funFact":  "Kovboy şapkaları aslında yağmurdan korunmak için tasarlanmıştır!",
+        "category":  "CLOTHING",
+        "activities":  [
+                           {
+                               "id":  "hat_fashion",
+                               "title":  "Şapka defilesi!",
+                               "description":  "Farklı şapkalarla poz ver!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Evdeki tüm şapkaları topla!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Her şapkayı takarak farklı bir karakter ol!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "En sevdiğin şapkayla komik bir poz ver!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "key",
+        "labelEn":  "key",
+        "labelTr":  "anahtar",
+        "descriptionTr":  "Anahtarlar kapıları ve kilitleri açmak için kullanılan metal araçlardır!",
+        "whatItDoesTr":  "Her kapının kendine özel bir anahtarı vardır, doğru anahtar doğru kilide uyar.",
+        "funFact":  "En eski anahtar 6000 yıl önce Antik Mısır\u0027da ahşaptan yapılmıştır!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "key_treasure",
+                               "title":  "Hazine avcısı!",
+                               "description":  "Anahtarla hazine bul!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir anahtar al - bu hazine anahtarı!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Evde 3 farklı yerde hazine ipucu sakla!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "İpuçlarını takip ederek hazineyi bul!",
+                                                 "durationSeconds":  180
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "fork",
+        "labelEn":  "fork",
+        "labelTr":  "çatal",
+        "descriptionTr":  "Çatal yemek yememize yardımcı olan dişli bir mutfak aracıdır!",
+        "whatItDoesTr":  "Çatalla makarna, et, salata gibi yiyecekleri batırarak yeriz.",
+        "funFact":  "Çatal ilk kez Bizans İmparatorluğu\u0027nda 4. yüzyılda kullanılmıştır!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "fork_art",
+                               "title":  "Çatalla resim yap!",
+                               "description":  "Boya ile çatal baskı!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir kağıt, boya ve çatal al!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Çatalı boyaya batır ve kağıda bas!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Çatal baskılarıyla çiçek, ağaç veya güneş yap!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "mirror",
+        "labelEn":  "mirror",
+        "labelTr":  "ayna",
+        "descriptionTr":  "Aynalar ışığı yansıtarak görüntümüzü görmemizi sağlar!",
+        "whatItDoesTr":  "Aynada kendimize bakarak saçımızı tarar, kıyafetimizi kontrol ederiz.",
+        "funFact":  "En eski aynalar parlatılmış taştan yapılmıştır, yaklaşık 8000 yaşındadır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "mirror_faces",
+                               "title":  "Komik suratlar yap!",
+                               "description":  "Aynada yüz jimnastiği!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Aynanın önüne geç!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "5 farklı komik surat yap!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi mutlu, üzgün, şaşkın, kızgın ve korkak yüz yap!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "bed",
+        "labelEn":  "bed",
+        "labelTr":  "yatak",
+        "descriptionTr":  "Yatak geceleri uyuduğumuz ve dinlendiğimiz rahat bir mobilyadır!",
+        "whatItDoesTr":  "Yatakta uyuyarak vücudumuz dinlenir, beyinimiz gün boyunca öğrendiklerini düzenler.",
+        "funFact":  "İnsanlar hayatlarının yaklaşık üçte birini uyuyarak geçirir!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "bed_fort",
+                               "title":  "Yatak kalesi yap!",
+                               "description":  "Yataktan ve yastıklardan kale!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Tüm yastıkları ve battaniyeleri topla!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Yastıklarla duvarlar, battaniyeyle çatı yap!",
+                                                 "durationSeconds":  180
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kalene gir ve bir hikaye anlat!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "sofa",
+        "labelEn":  "sofa",
+        "labelTr":  "koltuk",
+        "descriptionTr":  "Koltuklar oturarak dinlenmemizi, TV izlememizi sağlayan rahat mobilyalardır!",
+        "whatItDoesTr":  "Koltuklarda oturarak kitap okur, film izler veya ailecek sohbet ederiz.",
+        "funFact":  "En pahalı koltuk 28 milyon dolara satılmıştır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "sofa_exercise",
+                               "title":  "Koltuk jimnastiği!",
+                               "description":  "Koltukta egzersiz yap!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Koltuğun önünde dur!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "10 kez otur-kalk yap!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Koltuğun kenarına tutunarak 10 şınav!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "table",
+        "labelEn":  "table",
+        "labelTr":  "masa",
+        "descriptionTr":  "Masalar yemek yediğimiz, ders çalıştığımız düz yüzeyli mobilyalardır!",
+        "whatItDoesTr":  "Masa üstünde yemek yeriz, ödev yaparız, oyun oynarız ve resim çizeriz.",
+        "funFact":  "Dünyadaki en büyük masa 800 metredir ve Almanya\u0027da yapılmıştır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "table_drum",
+                               "title":  "Masa davulu!",
+                               "description":  "Masada ritim tut!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Masanın başına otur!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Ellerinle masaya vurarak bir ritim yap!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Bir şarkının ritmini masada çal!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "balloon2",
+        "labelEn":  "balloon",
+        "labelTr":  "balon",
+        "descriptionTr":  "Balonlar hava veya helyum ile şişirilen renkli ve eğlenceli oyuncaklardır!",
+        "whatItDoesTr":  "Balonları doğum günlerinde, partilerde süsleme ve oyun için kullanırız.",
+        "funFact":  "Helyumla doldurulan balonlar havada yüzer çünkü helyum havadan hafiftir!",
+        "category":  "TOY",
+        "activities":  [
+                           {
+                               "id":  "balloon_keep",
+                               "title":  "Balonu düşürme!",
+                               "description":  "Balonu havada tut!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir balon şişir!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Balonu havaya at ve yere düşürmeden vur!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Sadece kafanla balonu havada tutmaya çalış!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ],
+        "triggerGame":  {
+                            "gameId":  "balloon_pop",
+                            "promptTr":  "Balon gördüm! Balon patlatma oyunu oynayalım mı?",
+                            "confirmLabel":  "Patlatalım! 🎈"
+                        }
+    },
+    {
+        "id":  "watch",
+        "labelEn":  "watch",
+        "labelTr":  "kol saati",
+        "descriptionTr":  "Kol saati bileğimize takarak zamanı takip etmemizi sağlar!",
+        "whatItDoesTr":  "Kol saatiyle derse ne zaman gideceğimizi, yemeğe ne zaman oturacağımızı biliriz.",
+        "funFact":  "İlk kol saati 1812 yılında bir kraliçe için yapılmıştır!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "watch_time",
+                               "title":  "Saat okuma oyunu!",
+                               "description":  "Saati okumayı öğren!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Saate bak - kısa akrep kaçı gösteriyor?",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Uzun yelkovan nereyi gösteriyor?",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Saat şimdi tam olarak kaç? Söyle!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "bicycle",
+        "labelEn":  "bicycle",
+        "labelTr":  "bisiklet",
+        "descriptionTr":  "Bisiklet pedalları çevirerek ilerleyen iki tekerlekli bir araçtır!",
+        "whatItDoesTr":  "Bisikletle hem spor yaparız hem de eğleniriz. Pedal çevirdikçe ilerleriz!",
+        "funFact":  "Bisiklet 1817 yılında icat edildi ve ilk bisikletlerin pedalı yoktu!",
+        "category":  "TOY",
+        "activities":  [
+                           {
+                               "id":  "bike_check",
+                               "title":  "Bisiklet kontrolü!",
+                               "description":  "Bisikletini kontrol et!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bisikletinin lastiklerini kontrol et - sert mi?",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Frenleri sık - çalışıyor mu?",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Zili çal ve bisikletine bir isim ver!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "plate",
+        "labelEn":  "plate",
+        "labelTr":  "tabak",
+        "descriptionTr":  "Tabaklar yemeklerimizi koyduğumuz düz ve yuvarlak mutfak gereçleridir!",
+        "whatItDoesTr":  "Tabağa yemek koyarak sofrada düzenli bir şekilde yeriz.",
+        "funFact":  "Antik Çin\u0027de tabaklar altın ve gümüşten yapılırdı!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "plate_stack",
+                               "title":  "Tabak kulesi!",
+                               "description":  "Tabakları üst üste diz!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Plastik tabakları al!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Tabakları üst üste dizerek kule yap!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kaç tabak üst üste koyabildin? Say!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "crayon",
+        "labelEn":  "crayon",
+        "labelTr":  "boya kalemi",
+        "descriptionTr":  "Boya kalemleri renkli resimler çizmemize yarayan harika araçlardır!",
+        "whatItDoesTr":  "Boya kalemleriyle kağıda resim çizer, boyama yapar ve hayal dünyamızı kağıda aktarırız.",
+        "funFact":  "Dünyanın en büyük boya kalemi 5 metre uzunluğundadır!",
+        "category":  "STATIONERY",
+        "activities":  [
+                           {
+                               "id":  "draw_friend",
+                               "title":  "Arkadaşının resmini çiz!",
+                               "description":  "Boya kalemiyle portre yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kağıt ve boya kalemlerini hazırla!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "En yakın arkadaşının resmini çiz!",
+                                                 "durationSeconds":  180
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Resmine bir isim ve tarih yaz!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "sock",
+        "labelEn":  "sock",
+        "labelTr":  "çorap",
+        "descriptionTr":  "Çoraplar ayaklarımızı sıcak tutan ve koruyan giyim parçalarıdır!",
+        "whatItDoesTr":  "Çorapları ayakkabıların altına giyeriz, ayaklarımızı sıcak tutar ve ter emler.",
+        "funFact":  "İlk çoraplar hayvan derisinden yapılmıştır!",
+        "category":  "CLOTHING",
+        "activities":  [
+                           {
+                               "id":  "sock_puppet",
+                               "title":  "Çorap kukla yap!",
+                               "description":  "Eski çoraptan kukla!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Eski bir çorap bul!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Çorabı eline geçir ve kukla gibi oynat!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kuklana bir isim ver ve onunla konuş!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "flower",
+        "labelEn":  "flower",
+        "labelTr":  "çiçek",
+        "descriptionTr":  "Çiçekler doğanın en güzel ve renkli canlılarıdır!",
+        "whatItDoesTr":  "Çiçekler güzel kokar, arıları çeker ve tohumlar üreterek yeni bitkiler oluşturur.",
+        "funFact":  "Dünyadaki en büyük çiçek Rafflesia\u0027dır ve 1 metre genişliğindedir!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "flower_press",
+                               "title":  "Çiçek koleksiyonu!",
+                               "description":  "Çiçek topla ve presle!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bahçede veya parkta güzel çiçekler bul!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Çiçekleri iki kitap arasına koy ve presle!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Her çiçeğin rengini ve şeklini not et!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "backpack",
+        "labelEn":  "backpack",
+        "labelTr":  "sırt çantası",
+        "descriptionTr":  "Sırt çantaları eşyalarımızı sırtımızda taşımamızı sağlar!",
+        "whatItDoesTr":  "Okula giderken kitaplarımızı, defterlerimizi ve su şişemizi sırt çantamıza koyarız.",
+        "funFact":  "İlk modern sırt çantası 1938 yılında dağcılar için tasarlanmıştır!",
+        "category":  "CLOTHING",
+        "activities":  [
+                           {
+                               "id":  "pack_race",
+                               "title":  "Çanta hazırlama yarışı!",
+                               "description":  "En hızlı çanta hazırla!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Çantanı boşalt!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Hızlıca 5 şey koy: kitap, kalem, su, mendil, oyuncak!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kaç saniyede hazırladın? Tekrar dene ve hızını geç!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "brush",
+        "labelEn":  "brush",
+        "labelTr":  "fırça",
+        "descriptionTr":  "Fırçalar saçımızı taramak veya boya sürmek için kullanılır!",
+        "whatItDoesTr":  "Saç fırçasıyla saçımızı düzeltir, boya fırçasıyla resim yaparız.",
+        "funFact":  "Saç fırçası ilk kez 1777 yılında İngiltere\u0027de icat edilmiştir!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "brush_paint",
+                               "title":  "Fırçayla soyut sanat!",
+                               "description":  "Farklı fırçalarla resim yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kağıt, boya ve fırça hazırla!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Gözlerini kapat ve fırçayla serbest çiz!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Gözlerini aç - ne görüyorsun? Bir isim ver!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "guitar",
+        "labelEn":  "guitar",
+        "labelTr":  "gitar",
+        "descriptionTr":  "Gitar tellere basarak müzik çaldığımız harika bir enstrümandır!",
+        "whatItDoesTr":  "Gitarın tellerine parmağımızla dokunarak farklı notalar çıkarır ve şarkı çalarız.",
+        "funFact":  "Dünyanın en eski gitar benzeri enstrüman 3000 yaşındadır!",
+        "category":  "OTHER",
+        "activities":  [
+                           {
+                               "id":  "air_guitar",
+                               "title":  "Hava gitarı çal!",
+                               "description":  "Hayali gitar çal!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Hayali gitarını tut!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "En sevdiğin şarkıyı söyleyerek hava gitarı çal!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Rock yıldızı pozu ver!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "refrigerator",
+        "labelEn":  "refrigerator",
+        "labelTr":  "buzdolabı",
+        "descriptionTr":  "Buzdolabı yiyeceklerimizi ve içeceklerimizi soğuk tutarak bozulmalarını önleyen harika bir makinedir!",
+        "whatItDoesTr":  "İçine koyduğumuz meyve, sebze, süt ve yemekleri soğuk havayla korur, böylece her zaman taze kalırlar.",
+        "funFact":  "Buzdolabı icat edilmeden önce insanlar yiyeceklerini kışın topladıkları büyük buz kalıplarıyla saklardı!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "fridge_magnet",
+                               "title":  "Buzdolabı Mıknatısı Oyunu!",
+                               "description":  "Buzdolabındaki mıknatıslarla oyna!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Buzdolabının üzerindeki mıknatısları bul!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Onları renklerine veya şekillerine göre grupla!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Mıknatıslarla buzdolabı üzerinde komik bir yüz yap!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "door",
+        "labelEn":  "door",
+        "labelTr":  "kapı",
+        "descriptionTr":  "Kapılar odalara girip çıkmamızı sağlayan geçitlerdir!",
+        "whatItDoesTr":  "Kapıyı açarak dışarı çıkarız, kapatarak da odamızı soğuktan veya gürültüden koruruz.",
+        "funFact":  "Dünyanın en eski kapısı İsviçre\u0027de bulunmuştur ve tam 5000 yaşındadır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "door_knock",
+                               "title":  "Kapı Çalma Oyunu!",
+                               "description":  "Farklı ritimlerle kapı çal!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Kapının önünde dur!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kapıyı önce hızlı hızlı, sonra yavaş yavaş tıkla!",
+                                                 "durationSeconds":  45
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Sevdiğin bir şarkının ritmiyle kapıyı çal!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "window",
+        "labelEn":  "window",
+        "labelTr":  "pencere",
+        "descriptionTr":  "Pencereler evimize güneş ışığının ve temiz havanın girmesini sağlar!",
+        "whatItDoesTr":  "Pencereden dışarı bakıp kuşları, arabaları ve bulutları görebiliriz. Camı sayesinde soğuk hava içeri girmez.",
+        "funFact":  "Çok eskiden pencerelerde cam yerine hayvan derileri veya ince ahşaplar kullanılırdı!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "window_spy",
+                               "title":  "Pencere Dedektifi!",
+                               "description":  "Dışarıdaki nesneleri bul!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Pencerenin önüne geç ve dışarı bak!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Dışarıda kırmızı renkli 3 farklı şey bul!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Havada uçan bir kuş veya uçak bulmaya çalış!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "spoon",
+        "labelEn":  "spoon",
+        "labelTr":  "kaşık",
+        "descriptionTr":  "Kaşık, çorba ve yoğurt gibi sıvı veya yumuşak yiyecekleri yememize yarayan bir araçtır!",
+        "whatItDoesTr":  "Tıpkı küçük bir kepçe gibidir, yemeği içine alır ve kolayca ağzımıza götürmemizi sağlar.",
+        "funFact":  "En eski kaşıklar binlerce yıl önce deniz kabuklarından yapılmıştır!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "spoon_balance",
+                               "title":  "Denge Oyunu!",
+                               "description":  "Kaşıkla denge testi yap!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Bir tatlı kaşığı ve küçük bir top (veya kağıt topu) al!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Topu kaşığın içine koy ve kaşığı ağzında veya elinde tut!",
+                                                 "durationSeconds":  20
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Topu düşürmeden odanın bir ucundan diğerine yürü!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "wall",
+        "labelEn":  "wall",
+        "labelTr":  "duvar",
+        "descriptionTr":  "Duvarlar evimizi ayakta tutan, odalarımızı birbirinden ayıran sağlam yapılardır!",
+        "whatItDoesTr":  "Bizi soğuktan, rüzgardan ve dışarıdaki tehlikelerden korur. Üzerine güzel tablolar asabiliriz.",
+        "funFact":  "Dünyanın en uzun duvarı olan Çin Seddi tam 21 bin kilometre uzunluğundadır!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "wall_push",
+                               "title":  "Duvar İtme Gücü!",
+                               "description":  "Kaslarını duvarda test et!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Duvarın karşısına geç ve iki elini duvara daya!",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Ayaklarını biraz geriye al ve duvarı var gücünle itmeye çalış! 10\u0027a kadar say!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi tek elinle itmeyi dene! Kasların ne kadar güçlü?",
+                                                 "durationSeconds":  45
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "television",
+        "labelEn":  "television",
+        "labelTr":  "televizyon",
+        "descriptionTr":  "Televizyon sihirli bir ekran gibidir, bize dünyanın her yerinden hareketli resimler ve sesler getirir!",
+        "whatItDoesTr":  "En sevdiğimiz çizgi filmleri, belgeselleri ve filmleri bu ekranda izleyebiliriz.",
+        "funFact":  "İlk televizyonlar renksizdi, sadece siyah ve beyaz gösteriyordu!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "tv_freeze",
+                               "title":  "Donma Oyunu!",
+                               "description":  "Televizyon karşısında don!",
+                               "physicalActivity":  "MEDIUM",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Televizyonda hareketli bir şeyler aç (çizgi film veya müzik)!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Televizyonun önünde dans et veya hareket et!",
+                                                 "durationSeconds":  60
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Birisi \u0027Dur!\u0027 deyince ekrandaki karakter gibi don ve hiç kıpırdama!",
+                                                 "durationSeconds":  90
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "pillow",
+        "labelEn":  "pillow",
+        "labelTr":  "yastık",
+        "descriptionTr":  "Yastıklar başımızı koyduğumuz yumuşacık uyku arkadaşlarıdır!",
+        "whatItDoesTr":  "Uyurken boynumuzu destekler, rüya görürken bize rahat bir yatak sunar.",
+        "funFact":  "Eski Mısır\u0027da insanlar başlarını dik tutmak için tahtadan yapılmış sert yastıklar kullanırdı!",
+        "category":  "FURNITURE",
+        "activities":  [
+                           {
+                               "id":  "pillow_jump",
+                               "title":  "Yastık Adaları!",
+                               "description":  "Yastıkların üzerinden atla!",
+                               "physicalActivity":  "HIGH",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Yere 3-4 tane yastığı biraz aralıklı olarak diz!",
+                                                 "durationSeconds":  45
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Yastıklar birer ada, yer ise lav! Lavlara basmadan yastıktan yastığa atla!",
+                                                 "durationSeconds":  120
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Şimdi adaları biraz daha uzaklaştır ve tekrar atla!",
+                                                 "durationSeconds":  120
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "remote",
+        "labelEn":  "remote",
+        "labelTr":  "kumanda",
+        "descriptionTr":  "Kumanda cihazlara uzaktan sihirli bir şekilde komut vermemizi sağlar!",
+        "whatItDoesTr":  "Otürdüğümüz yerden televizyonun kanalını değiştirmemizi veya sesini açmamızı sağlar. Görünmez kızılötesi ışınlar kullanır.",
+        "funFact":  "İlk televizyon kumandası 1950\u0027de yapılmıştı ve televizyona uzun bir kabloyla bağlıydı!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "remote_robot",
+                               "title":  "Kumandalı Robot Oyunu!",
+                               "description":  "Robot gibi komut al!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "EASY",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  8
+                                            },
+                               "estimatedMinutes":  10,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Sen bir robotsun! Biri kumandayı eline alsın.",
+                                                 "durationSeconds":  15
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kumandadan \u0027İleri\u0027 tuşuna basmış gibi yapınca ileri yürü, \u0027Geri\u0027 basınca geri yürü!",
+                                                 "durationSeconds":  90
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "\u0027Sessiz\u0027 (Mute) tuşuna basınca hiç ses çıkarma ve don!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "cup",
+        "labelEn":  "cup",
+        "labelTr":  "bardak",
+        "descriptionTr":  "Bardaklar veya fincanlar, içine su, süt veya meyve suyu koyduğumuz araçlardır!",
+        "whatItDoesTr":  "Dökmeden sıvıyı içebilmemiz için tasarlanmıştır. Bazılarının tutmak için kulpları vardır.",
+        "funFact":  "Astronotlar uzayda yerçekimi olmadığı için bizim kullandığımız gibi bardaklar kullanamazlar, suyu kapalı poşetlerden içerler!",
+        "category":  "KITCHEN",
+        "activities":  [
+                           {
+                               "id":  "cup_tower",
+                               "title":  "Bardak Kulesi!",
+                               "description":  "Plastik bardaklarla kule yap!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  4,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  15,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Evdeki kırılmayan plastik veya karton bardakları topla!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Bardakları ters çevirerek üst üste diz ve büyük bir kule yap!",
+                                                 "durationSeconds":  180
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Kuleyi en tepesine kadar çıkardıktan sonra dikkatlice boz!",
+                                                 "durationSeconds":  30
+                                             }
+                                         ]
+                           }
+                       ]
+    },
+    {
+        "id":  "clock",
+        "labelEn":  "clock",
+        "labelTr":  "duvar saati",
+        "descriptionTr":  "Saat, zamanın nasıl geçtiğini gösteren ve günümüzü planlamamıza yardım eden bir araçtır!",
+        "whatItDoesTr":  "Kısa akrebi saati, uzun yelkovanı ise dakikayı gösterir. Tik-tak diye ses çıkararak ilerler!",
+        "funFact":  "Dünyadaki en doğru saatler \u0027atomik saat\u0027lerdir ve 100 milyon yılda bile bir saniye şaşmazlar!",
+        "category":  "ELECTRONICS",
+        "activities":  [
+                           {
+                               "id":  "clock_tick",
+                               "title":  "Tik-Tak Zaman Oyunu!",
+                               "description":  "Zamanın nasıl geçtiğini tahmin et!",
+                               "physicalActivity":  "LOW",
+                               "difficulty":  "MEDIUM",
+                               "ageRange":  {
+                                                "first":  5,
+                                                "last":  10
+                                            },
+                               "estimatedMinutes":  5,
+                               "steps":  [
+                                             {
+                                                 "order":  0,
+                                                 "instruction":  "Gözlerini kapat!",
+                                                 "durationSeconds":  10
+                                             },
+                                             {
+                                                 "order":  1,
+                                                 "instruction":  "Kendi içinden 10\u0027a kadar yavaşça say (10 saniye tahmin et) ve gözlerini aç!",
+                                                 "durationSeconds":  30
+                                             },
+                                             {
+                                                 "order":  2,
+                                                 "instruction":  "Gerçekten 10 saniye mi geçmiş? Ailenle kim daha doğru tahmin ediyor yarışın!",
+                                                 "durationSeconds":  60
+                                             }
+                                         ]
+                           }
+                       ]
+    }
+]
