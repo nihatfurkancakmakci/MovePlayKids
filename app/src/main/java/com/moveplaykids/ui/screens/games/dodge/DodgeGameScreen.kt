@@ -1,4 +1,4 @@
-package com.moveplaykids.ui.screens.games.dodge
+﻿package com.moveplaykids.ui.screens.games.dodge
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moveplaykids.domain.model.LeanDirection
 import com.moveplaykids.ui.components.CameraPreviewView

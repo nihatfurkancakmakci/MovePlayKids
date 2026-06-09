@@ -2,6 +2,7 @@ package com.moveplaykids.service.sound
 
 import android.content.Context
 import android.media.MediaPlayer
+import com.moveplaykids.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.*
 import javax.inject.Inject
@@ -14,13 +15,13 @@ import javax.inject.Singleton
  * - Ses seviyesi kontrolü
  * - Otomatik durma/devam (lifecycle)
  */
-enum class MusicTrack(val resName: String) {
-    BALLOON("bg_music"),
-    RUNNER("bg_music"),
-    DODGE("bg_music"),
-    SOCCER("bg_music"),
-    EXPLORE("bg_music"),
-    HOME("bg_music"),
+enum class MusicTrack(val resId: Int) {
+    BALLOON(R.raw.music_balloon),
+    RUNNER(R.raw.music_runner),
+    DODGE(R.raw.music_dodge),
+    TETRIS(R.raw.music_soccer),
+    EXPLORE(R.raw.music_explore),
+    HOME(R.raw.music_home),
 }
 
 @Singleton
@@ -43,11 +44,8 @@ class MusicManager @Inject constructor(
 
         stop(fadeDurationMs = 0) // Öncekini hemen durdur
 
-        val resId = context.resources.getIdentifier(track.resName, "raw", context.packageName)
-        if (resId == 0) return // Dosya yoksa sessizce atla
-
         try {
-            mediaPlayer = MediaPlayer.create(context, resId)?.apply {
+            mediaPlayer = MediaPlayer.create(context, track.resId)?.apply {
                 isLooping = loop
                 setVolume(0f, 0f) // Fade-in için sıfırdan başla
                 start()

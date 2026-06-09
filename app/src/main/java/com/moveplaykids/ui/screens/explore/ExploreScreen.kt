@@ -1,4 +1,4 @@
-package com.moveplaykids.ui.screens.explore
+﻿package com.moveplaykids.ui.screens.explore
 
 import android.content.res.Configuration
 import androidx.camera.core.CameraSelector
@@ -57,7 +57,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moveplaykids.domain.model.Activity
 import com.moveplaykids.domain.model.GameTrigger

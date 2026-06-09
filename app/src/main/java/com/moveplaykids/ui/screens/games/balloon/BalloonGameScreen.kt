@@ -1,4 +1,4 @@
-package com.moveplaykids.ui.screens.games.balloon
+﻿package com.moveplaykids.ui.screens.games.balloon
 
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
@@ -27,7 +27,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moveplaykids.game.models.Balloon
 import com.moveplaykids.game.models.BalloonGameState
@@ -40,7 +40,6 @@ import com.moveplaykids.ui.components.GameOverDialog
 import com.moveplaykids.ui.theme.Coral
 import com.moveplaykids.ui.theme.SunYellow
 import com.moveplaykids.ui.theme.Turquoise
-import androidx.hilt.navigation.compose.hiltViewModel as hiltViewModel1
 
 @Composable
 fun BalloonGameScreen(

@@ -1,8 +1,8 @@
 package com.moveplaykids.ui.screens.explore
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moveplaykids.data.repository.ActivityLogRepository
 import com.moveplaykids.domain.model.Activity
 import com.moveplaykids.domain.model.ActivityStep
 import com.moveplaykids.domain.model.Difficulty
@@ -14,7 +14,6 @@ import com.moveplaykids.ml.objectdetection.MLKitObjectDetector.MLKitDetection
 import com.moveplaykids.service.tts.SpeechMode
 import com.moveplaykids.service.tts.TTSManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +53,7 @@ class ExploreViewModel @Inject constructor(
     private val mlManager: MLManager,
     private val ttsManager: TTSManager,
     private val objectRepository: ObjectRepository,
-    @ApplicationContext private val context: Context,
+    private val activityLogRepository: ActivityLogRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ExploreUiState())
@@ -62,8 +61,6 @@ class ExploreViewModel @Inject constructor(
 
     private val cooldown = ObjectCooldownManager()
     private val recentActivities = mutableListOf<String>()
-
-    private var detector: com.moveplaykids.ml.objectdetection.MLKitObjectDetector? = null
 
     // Stabilite takibi
     private var stableLabel: String = ""
@@ -284,15 +281,33 @@ class ExploreViewModel @Inject constructor(
         val l = en.lowercase()
         return when {
             // Bilgisayar aksesuarları
-            "laptop" in l || "notebook" in l || "computer" in l -> "dizüstü bilgisayar"
+            "notebook" in l && "computer" !in l -> "defter"
+            "laptop" in l || "computer" in l -> "dizüstü bilgisayar"
             "mouse" in l -> "fare"
             "keyboard" in l -> "klavye"
             "headphone" in l || "earphone" in l -> "kulaklık"
             "monitor" in l || "screen" in l || "display" in l -> "ekran"
             "printer" in l || "copier" in l -> "yazıcı"
+            "tablet" in l -> "tablet"
+            "charger" in l -> "şarj aleti"
+            "cable" in l || "power cord" in l -> "kablo"
+            "battery" in l -> "pil"
+            "outlet" in l || "socket" in l -> "priz"
+            "controller" in l || "joystick" in l -> "oyun kolu"
+            "modem" in l || "router" in l -> "modem"
+            "flash drive" in l || "usb" in l -> "USB bellek"
+            "calculator" in l -> "hesap makinesi"
+            "night light" in l || "night lamp" in l -> "gece lambası"
+            "alarm clock" in l -> "alarm saati"
+            "fan" in l -> "vantilatör"
+            "air conditioner" in l || "aircon" in l -> "klima"
+            "hair dryer" in l || "blow dryer" in l -> "saç kurutma makinesi"
+            "washing machine" in l || "washer" in l -> "çamaşır makinesi"
+            "dishwasher" in l -> "bulaşık makinesi"
+            "iron" in l -> "ütü"
             
             // Telefon & Elektronik
-            "phone" in l || "cellular telephone" in l || "dial telephone" in l -> "telefon"
+            "phone" in l || "cellular telephone" in l || "dial telephone" in l || "ipod" in l -> "cep telefonu"
             "remote control" in l -> "kumanda"
             "television" in l || "tv" in l -> "televizyon"
             "speaker" in l || "loudspeaker" in l -> "hoparlör"
@@ -334,39 +349,145 @@ class ExploreViewModel @Inject constructor(
             "fork" in l -> "çatal"
             "spoon" in l -> "kaşık"
             "bowl" in l || "soup bowl" in l -> "kase"
-            "plate" in l || "tray" in l -> "tabak"
+            "plate" in l || "dish" in l || "tray" in l -> "tabak"
+            "frying pan" in l -> "tava"
             "pan" in l || "pot" in l || "wok" in l -> "tencere"
+            "stove" in l -> "ocak"
+            "oven" in l -> "fırın"
+            "microwave" in l -> "mikrodalga"
+            "sink" in l -> "lavabo"
+            "faucet" in l || "tap" in l -> "musluk"
+            "kettle" in l -> "su ısıtıcısı"
+            "thermos" in l || "vacuum flask" in l -> "termos"
+            "jar" in l -> "kavanoz"
+            "lid" in l -> "kapak"
+            "container" in l -> "saklama kabı"
+            "grater" in l -> "rende"
+            "ladle" in l -> "kepçe"
+            "strainer" in l || "colander" in l || "sieve" in l -> "süzgeç"
+            "teapot" in l -> "çaydanlık"
+            "coffee pot" in l -> "cezve"
+            "straw" in l -> "pipet"
+            "cutting board" in l -> "kesme tahtası"
             
             // Mobilya & Ev
             "refrigerator" in l || "fridge" in l || "icebox" in l -> "buzdolabı"
+            "door handle" in l -> "kapı kolu"
             "door" in l || "doorway" in l -> "kapı"
             "window" in l || "window shade" in l -> "pencere"
+            "wall" in l -> "duvar"
+            "carpet" in l || "rug" in l -> "halı"
             "lamp" in l || "table lamp" in l || "desk lamp" in l || "floor lamp" in l -> "lamba"
             "curtain" in l || "drape" in l -> "perde"
+            "blanket" in l -> "battaniye"
+            "quilt" in l || "duvet" in l || "comforter" in l -> "yorgan"
+            "bed sheet" in l || "sheet" in l -> "çarşaf"
+            "nightstand" in l || "bedside" in l -> "komodin"
+            "coffee table" in l || "side table" in l -> "sehpa"
+            "stool" in l -> "tabure"
             "pillow" in l || "cushion" in l -> "yastık"
+            "hanger" in l -> "askı"
             "chair" in l || "seat" in l -> "sandalye"
             "desk" in l || "table" in l -> "masa"
             "bed" in l -> "yatak"
             "sofa" in l || "couch" in l -> "koltuk"
             "wardrobe" in l || "cabinet" in l -> "dolap"
+            "drawer" in l -> "çekmece"
+            "shelf" in l || "bookcase" in l -> "raf"
             
             // Kitap ve Kırtasiye
             "book" in l || "comic book" in l || "binder" in l -> "kitap"
             "pencil" in l || "pen" in l -> "kalem"
             "eraser" in l -> "silgi"
+            "ruler" in l -> "cetvel"
+            "glue" in l -> "yapıştırıcı"
+            "tape" in l -> "bant"
+            "paper" in l -> "kağıt"
+            "marker" in l -> "keçeli kalem"
+            "sharpener" in l -> "kalemtıraş"
+            "pencil case" in l -> "kalem kutusu"
+            "paint brush" in l || "paintbrush" in l -> "boya fırçası"
             
             // Yiyecek
             "banana" in l -> "muz"
             "apple" in l -> "elma"
             "orange" in l || "lemon" in l -> "portakal/limon"
             "strawberry" in l -> "çilek"
+            "bread" in l -> "ekmek"
+            "egg" in l -> "yumurta"
+            "milk" in l -> "süt kutusu"
+            "ice cream" in l || "icecream" in l -> "dondurma"
+            "chocolate" in l -> "çikolata"
+            "biscuit" in l || "cookie" in l -> "bisküvi"
+            "cracker" in l -> "kraker"
+            "pasta" in l || "noodle" in l -> "makarna"
+            "rice" in l -> "pirinç"
             "pizza" in l || "burger" in l || "hotdog" in l -> "yiyecek"
             
             // Oyuncak & Spor
             "teddy" in l || "plush" in l || "doll" in l -> "oyuncak"
+            "stuffed" in l -> "peluş oyuncak"
+            "building block" in l || "lego" in l -> "oyuncak blok"
+            "puzzle" in l -> "yapboz"
+            "toy train" in l -> "oyuncak tren"
+            "toy car" in l -> "oyuncak araba"
+            "toy robot" in l || "robot toy" in l -> "oyuncak robot"
+            "puppet" in l || "marionette" in l -> "kukla"
+            "play dough" in l || "playdough" in l -> "oyun hamuru"
+            "scooter" in l -> "scooter"
+            "skateboard" in l -> "kaykay"
             "ball" in l || "football" in l || "basketball" in l || "tennis" in l -> "top"
             "car" in l || "cab" in l || "sports car" in l || "jeep" in l -> "araba"
             "bicycle" in l || "bike" in l -> "bisiklet"
+
+            // Temizlik, banyo, sağlık
+            "soap" in l -> "sabun"
+            "shampoo" in l -> "şampuan"
+            "toothpaste" in l -> "diş macunu"
+            "comb" in l -> "tarak"
+            "cream" in l -> "krem"
+            "sunscreen" in l || "sunblock" in l -> "güneş kremi"
+            "perfume" in l -> "parfüm"
+            "cologne" in l -> "kolonya"
+            "sanitizer" in l -> "dezenfektan"
+            "cotton" in l -> "pamuk"
+            "bandage" in l || "band-aid" in l -> "yara bandı"
+            "thermometer" in l -> "termometre"
+            "paper towel" in l -> "havlu kağıt"
+            "detergent" in l -> "deterjan"
+            "sponge" in l -> "bulaşık süngeri"
+            "dish soap" in l -> "bulaşık deterjanı"
+            "laundry basket" in l || "hamper" in l -> "çamaşır sepeti"
+            "clothespin" in l || "clothes peg" in l -> "mandal"
+            "mop" in l -> "paspas"
+            "bucket" in l || "pail" in l -> "kova"
+            "dustpan" in l -> "faraş"
+            "cleaning cloth" in l || "rag" in l -> "toz bezi"
+            "toilet paper" in l -> "tuvalet kağıdı"
+            "trash" in l || "garbage" in l || "waste bin" in l -> "çöp kutusu"
+            "medicine" in l || "pill bottle" in l -> "ilaç kutusu"
+            "broom" in l -> "süpürge"
+            "vacuum" in l -> "elektrikli süpürge"
+            "stroller" in l || "baby carriage" in l || "pram" in l -> "bebek arabası"
+
+            // Kıyafet
+            "shirt" in l || "jersey" in l || "t-shirt" in l || "sweatshirt" in l -> "tişört"
+            "pants" in l || "trousers" in l || "jeans" in l -> "pantolon"
+            "jacket" in l || "coat" in l -> "ceket"
+            "dress" in l -> "elbise"
+            "skirt" in l -> "etek"
+            "sweater" in l || "pullover" in l -> "kazak"
+            "pajamas" in l || "pyjama" in l -> "pijama"
+            "scarf" in l -> "atkı"
+            "beanie" in l -> "bere"
+            "belt" in l -> "kemer"
+            "hair clip" in l || "hairpin" in l -> "saç tokası"
+            "hair tie" in l -> "toka"
+            "bracelet" in l -> "bileklik"
+            "ring" in l -> "yüzük"
+            "necklace" in l -> "kolye"
+            "glove" in l || "mitten" in l -> "eldiven"
+            "slipper" in l -> "terlik"
             
             // Hayvanlar (çok genel)
             "dog" in l || "hound" in l || "terrier" in l || "spaniel" in l -> "köpek"
@@ -453,7 +574,14 @@ class ExploreViewModel @Inject constructor(
 
     private fun finishActivity(activity: Activity) {
         recentActivities.add(activity.id)
+        val objectLabelEn = _state.value.currentObjectEntry?.labelEn ?: "unknown"
         viewModelScope.launch {
+            activityLogRepository.saveActivity(
+                objectLabelEn = objectLabelEn,
+                activityId = activity.id,
+                completedSteps = activity.steps.size,
+                totalSteps = activity.steps.size,
+            )
             ttsManager.speak("Tebrikler! Sen gercekten harikasın!", SpeechMode.EXCITED)
             delay(2000)
             stableCount = 0

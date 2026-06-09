@@ -13,7 +13,7 @@ interface GameSessionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(session: GameSessionEntity): Long
 
-    /** En yüksek 10 skoru döner — Faz 2 leaderboard için */
+    /** En yüksek 10 skoru döner. */
     @Query("SELECT * FROM game_sessions WHERE gameId = :gameId ORDER BY score DESC LIMIT 10")
     fun getTopScores(gameId: String): Flow<List<GameSessionEntity>>
 

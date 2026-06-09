@@ -1,21 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MovePlay Kids</string>
-    <string name="game_balloon_pop">Balon Patlat</string>
-    <string name="game_endless_runner">Altın Koşusu</string>
-    <string name="game_dodge">Engel Kaç</string>
-    <string name="game_soccer">Şut Çek</string>
-    <string name="explore_mode">Keşfet</string>
-    <string name="parent_panel">Ebeveyn Paneli</string>
-    <string name="camera_permission_title">Kamera İzni Gerekli</string>
-    <string name="camera_permission_msg">MovePlay Kids, hareket takibi için kameraya ihtiyaç duyar. Tüm işlemler cihazınızda yapılır.</string>
-    <string name="permission_grant">İzin Ver</string>
-    <string name="score_label">Skor</string>
-    <string name="lives_label">Can</string>
-    <string name="combo_label">Kombo</string>
-    <string name="game_over">Oyun Bitti!</string>
-    <string name="retry">Tekrar Oyna</string>
-    <string name="home">Ana Menü</string>
-    <string name="scanning_hint">Kamerayı bir nesneye doğrult!</string>
-    <string name="privacy_notice">Tüm kamera verisi cihazda işlenir. Sunucuya gönderilmez.</string>
 </resources>

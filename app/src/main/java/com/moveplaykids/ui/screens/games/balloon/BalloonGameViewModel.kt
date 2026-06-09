@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moveplaykids.data.repository.GameSessionRepository
 import com.moveplaykids.game.engine.AdaptiveDifficulty
 import com.moveplaykids.game.engine.GameLoop
 import com.moveplaykids.game.models.Balloon
@@ -35,6 +36,7 @@ class BalloonGameViewModel @Inject constructor(
     private val mlManager: MLManager,
     private val soundManager: SoundManager,
     private val musicManager: MusicManager,
+    private val sessionRepository: GameSessionRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(BalloonGameState())
@@ -46,6 +48,7 @@ class BalloonGameViewModel @Inject constructor(
     private var screenWidth = 1080f
     private var screenHeight = 1920f
     private var lastSpawnMs = 0L
+    private var hasSavedSession = false
 
     // Mevcut 10 parmak ucu — normalize [0..1], her tick'te kullanılıyor
     @Volatile private var currentFingertips: List<Offset> = emptyList()
@@ -71,6 +74,7 @@ class BalloonGameViewModel @Inject constructor(
     fun startGame() {
         difficulty.reset()
         lastSpawnMs = 0L
+        hasSavedSession = false
         currentFingertips = emptyList()
         _state.value = BalloonGameState(isRunning = true)
         mlManager.startHandOnlyMode()   // Sadece HandLandmarker — hızlı
@@ -80,12 +84,14 @@ class BalloonGameViewModel @Inject constructor(
 
     fun pauseGame() {
         gameLoop.stop()
+        musicManager.pause()
         _state.update { it.copy(isRunning = false) }
     }
 
     fun resumeGame() {
         _state.update { it.copy(isRunning = true) }
         gameLoop.start(viewModelScope)
+        musicManager.resume()
     }
 
     // ── ANA OYUN DÖNGÜSÜ ────────────────────────────────────────────────────
@@ -149,11 +155,25 @@ class BalloonGameViewModel @Inject constructor(
 
         if (lives <= 0) {
             gameLoop.stop()
-            viewModelScope.launch { /* Room'a kaydet — Faz 2 */ }
+            musicManager.stop()
+            saveGameSession(score = score, durationMs = elapsed)
         }
     }
 
     /** Balonlar YUKARI değil AŞAĞI düşer — çocuk elleriyle yakalar/patlatır */
+    private fun saveGameSession(score: Int, durationMs: Long) {
+        if (hasSavedSession) return
+        hasSavedSession = true
+        viewModelScope.launch {
+            sessionRepository.saveSession(
+                gameId = "balloon_pop",
+                score = score,
+                durationMs = durationMs,
+                difficultyLevel = 1,
+            )
+        }
+    }
+
     private fun fallBalloons(balloons: List<Balloon>, deltaMs: Long): List<Balloon> {
         val dt = deltaMs / 16f
         return balloons.map { b ->

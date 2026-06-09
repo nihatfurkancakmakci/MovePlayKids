@@ -30,9 +30,10 @@ import com.moveplaykids.ui.screens.games.balloon.BalloonGameScreen
 import com.moveplaykids.ui.screens.games.dodge.DodgeGameScreen
 import com.moveplaykids.ui.screens.games.runner.RunnerGameScreen
 import com.moveplaykids.ui.screens.games.selection.GameSelectionScreen
-import com.moveplaykids.ui.screens.games.soccer.SoccerGameScreen
+import com.moveplaykids.ui.screens.games.tetris.TetrisGameScreen
 import com.moveplaykids.ui.screens.home.HomeScreen
 import com.moveplaykids.ui.screens.parent.ParentScreen
+import com.moveplaykids.ui.screens.scores.ScoresScreen
 
 @Composable
 fun MovePlayNavHost(cameraGranted: Boolean = true) {
@@ -57,21 +58,19 @@ fun MovePlayNavHost(cameraGranted: Boolean = true) {
             HomeScreen(
                 onGamesClick = { navController.navigate(Screen.GameSelection.route) },
                 onExploreClick = { navController.navigate(Screen.Explore.route) },
+                onScoresClick = { navController.navigate(Screen.Scores.route) },
                 onParentClick = { navController.navigate(Screen.Parent.route) },
             )
+        }
+
+        composable(Screen.Scores.route) {
+            ScoresScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Screen.GameSelection.route) {
             GameSelectionScreen(
                 onGameSelected = { gameId ->
-                    val route = when (gameId) {
-                        "balloon_pop" -> Screen.BalloonGame.route
-                        "endless_runner" -> Screen.RunnerGame.route
-                        "dodge_game" -> Screen.DodgeGame.route
-                        "soccer_shot" -> Screen.SoccerGame.route
-                        else -> Screen.BalloonGame.route
-                    }
-                    navController.navigate(route)
+                    navController.navigate(gameId.toGameRoute())
                 },
                 onBack = { navController.popBackStack() },
             )
@@ -89,15 +88,15 @@ fun MovePlayNavHost(cameraGranted: Boolean = true) {
             DodgeGameScreen(onBack = { navController.popBackStack() })
         }
 
-        composable(Screen.SoccerGame.route) {
-            SoccerGameScreen(onBack = { navController.popBackStack() })
+        composable(Screen.TetrisGame.route) {
+            TetrisGameScreen(onBack = { navController.popBackStack() })
         }
 
         composable(Screen.Explore.route) {
             ExploreScreen(
                 onBack = { navController.popBackStack() },
                 onGameTriggered = { gameId ->
-                    navController.navigate(gameId)
+                    navController.navigate(gameId.toGameRoute())
                 },
             )
         }
@@ -106,6 +105,14 @@ fun MovePlayNavHost(cameraGranted: Boolean = true) {
             ParentScreen(onBack = { navController.popBackStack() })
         }
     }
+}
+
+private fun String.toGameRoute(): String = when (this) {
+    "balloon_pop", Screen.BalloonGame.route -> Screen.BalloonGame.route
+    "endless_runner", "runner", Screen.RunnerGame.route -> Screen.RunnerGame.route
+    "dodge_game", "dodge", Screen.DodgeGame.route -> Screen.DodgeGame.route
+    "tetris_blocks", Screen.TetrisGame.route -> Screen.TetrisGame.route
+    else -> Screen.BalloonGame.route
 }
 
 @Composable

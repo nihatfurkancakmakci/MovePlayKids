@@ -27,3 +27,14 @@ val PurplePinkStart = Color(0xFF9B59B6)
 val PurplePinkEnd = Color(0xFFE91E63)
 val SoccerGreen = Color(0xFF388E3C)
 val SoccerNight = Color(0xFF1A237E)
+
+// Tetris blok renkleri
+val TetrisCyan    = Color(0xFF00E5FF)  // I-parça
+val TetrisYellow  = Color(0xFFFFEB3B)  // O-parça
+val TetrisPurple  = Color(0xFFAB47BC)  // T-parça
+val TetrisGreen   = Color(0xFF66BB6A)  // S-parça
+val TetrisRed     = Color(0xFFEF5350)  // Z-parça
+val TetrisBlue    = Color(0xFF42A5F5)  // J-parça
+val TetrisOrange  = Color(0xFFFF9800)  // L-parça
+val TetrisBgDark  = Color(0xFF0D0D2B)  // Oyun tahtası arka plan
+val TetrisBgLight = Color(0xFF1A1A3E)  // Grid çizgileri

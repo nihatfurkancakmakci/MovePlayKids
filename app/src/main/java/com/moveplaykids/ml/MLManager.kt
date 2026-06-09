@@ -110,6 +110,7 @@ class MLManager @Inject constructor(
     }
 
     // ── EL LANDMARK ———————————————————————————————————
+    @Suppress("DEPRECATION")
     private fun onHandResult(result: HandLandmarkerResult) {
         val handedness = result.handednesses()
         val landmarks  = result.landmarks()

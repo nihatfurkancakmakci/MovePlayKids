@@ -4,6 +4,7 @@ import androidx.camera.core.ImageProxy
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moveplaykids.data.repository.GameSessionRepository
 import com.moveplaykids.domain.model.LeanDirection
 import com.moveplaykids.game.engine.GameLoop
 import com.moveplaykids.ml.MLManager
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.random.Random
@@ -55,6 +57,7 @@ class RunnerGameViewModel @Inject constructor(
     private val mlManager: MLManager,
     private val soundManager: SoundManager,
     private val musicManager: MusicManager,
+    private val sessionRepository: GameSessionRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(RunnerGameState())
@@ -65,6 +68,7 @@ class RunnerGameViewModel @Inject constructor(
     private var screenHeight = 1920f
     private var lastObstacleSpawnMs = 0L
     private var lastCoinSpawnMs = 0L
+    private var hasSavedSession = false
 
     init {
         mlManager.movementState
@@ -93,6 +97,7 @@ class RunnerGameViewModel @Inject constructor(
     fun startGame() {
         lastObstacleSpawnMs = 0L
         lastCoinSpawnMs = 0L
+        hasSavedSession = false
         _state.value = RunnerGameState(isRunning = true, isCountdown = false)
         mlManager.startPoseMode()
         gameLoop.start(viewModelScope)
@@ -211,6 +216,20 @@ class RunnerGameViewModel @Inject constructor(
             gameLoop.stop()
             musicManager.stop()
             soundManager.play(SoundId.APPLAUSE)
+            saveGameSession(score = score, durationMs = elapsed)
+        }
+    }
+
+    private fun saveGameSession(score: Int, durationMs: Long) {
+        if (hasSavedSession) return
+        hasSavedSession = true
+        viewModelScope.launch {
+            sessionRepository.saveSession(
+                gameId = "endless_runner",
+                score = score,
+                durationMs = durationMs,
+                difficultyLevel = 1,
+            )
         }
     }
 

@@ -5,13 +5,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moveplaykids.data.repository.ActivityLogRepository
 import com.moveplaykids.data.repository.GameSessionRepository
+import com.moveplaykids.service.sound.MusicManager
+import com.moveplaykids.service.sound.SoundManager
+import com.moveplaykids.service.tts.TTSManager
+import com.moveplaykids.service.tts.VoiceDataStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -26,6 +30,10 @@ data class ParentStats(
 @HiltViewModel
 class ParentViewModel @Inject constructor(
     private val sessionRepository: GameSessionRepository,
+    private val activityLogRepository: ActivityLogRepository,
+    private val soundManager: SoundManager,
+    private val musicManager: MusicManager,
+    private val ttsManager: TTSManager,
 ) : ViewModel() {
 
     private val _stats = MutableStateFlow(ParentStats())
@@ -51,6 +59,12 @@ class ParentViewModel @Inject constructor(
             _stats.value = _stats.value.copy(weeklyPlaytimeFormatted = formatted)
         }
 
+        viewModelScope.launch {
+            _stats.value = _stats.value.copy(
+                activityCount = activityLogRepository.countActivitiesSince(sinceDays = 7),
+            )
+        }
+
         sessionRepository.getRecentSessions(sinceDays = 7)
             .onEach { sessions ->
                 _stats.value = _stats.value.copy(
@@ -61,7 +75,22 @@ class ParentViewModel @Inject constructor(
             .launchIn(viewModelScope)
     }
 
-    fun updateSoundEnabled(enabled: Boolean) { soundEnabled = enabled }
-    fun updateTtsEnabled(enabled: Boolean) { ttsEnabled = enabled }
+    /** Ses verisi durumu (READY, NEEDS_DOWNLOAD, LOW_QUALITY_ONLY, NOT_INITIALIZED) */
+    val voiceDataStatus: StateFlow<VoiceDataStatus> = ttsManager.voiceDataStatus
+
+    /** Seçili ses adı */
+    val selectedVoiceName: StateFlow<String?> = ttsManager.selectedVoiceName
+
+    fun updateSoundEnabled(enabled: Boolean) {
+        soundEnabled = enabled
+        soundManager.setEnabled(enabled)
+        musicManager.setMuted(!enabled)
+    }
+
+    fun updateTtsEnabled(enabled: Boolean) {
+        ttsEnabled = enabled
+        ttsManager.setEnabled(enabled)
+    }
+
     fun updateHardMode(enabled: Boolean) { hardMode = enabled }
 }

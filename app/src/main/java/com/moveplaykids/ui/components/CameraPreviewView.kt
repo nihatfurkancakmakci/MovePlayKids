@@ -10,6 +10,7 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -32,6 +33,23 @@ fun CameraPreviewView(
 
     // Ayrı tek thread — UI thread'i bloke etme
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
+
+    DisposableEffect(cameraSelector) {
+        onDispose {
+            analysisExecutor.shutdown()
+            val providerFuture = ProcessCameraProvider.getInstance(context)
+            providerFuture.addListener(
+                {
+                    try {
+                        providerFuture.get().unbindAll()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                },
+                ContextCompat.getMainExecutor(context),
+            )
+        }
+    }
 
     LaunchedEffect(cameraSelector) {
         val cameraProvider = ProcessCameraProvider.getInstance(context).await()

@@ -37,6 +37,7 @@ class SoundManager @Inject constructor(
         .build()
 
     private val soundIds = mutableMapOf<SoundId, Int>()
+    private var isEnabled: Boolean = true
 
     fun load() {
         SoundId.entries.forEach { id ->
@@ -45,7 +46,12 @@ class SoundManager @Inject constructor(
     }
 
     fun play(id: SoundId, volume: Float = 1f) {
+        if (!isEnabled) return
         soundIds[id]?.let { soundPool.play(it, volume, volume, 1, 0, 1f) }
+    }
+
+    fun setEnabled(enabled: Boolean) {
+        isEnabled = enabled
     }
 
     fun release() = soundPool.release()

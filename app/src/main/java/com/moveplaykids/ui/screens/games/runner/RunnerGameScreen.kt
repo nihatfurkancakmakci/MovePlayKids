@@ -1,4 +1,4 @@
-package com.moveplaykids.ui.screens.games.runner
+﻿package com.moveplaykids.ui.screens.games.runner
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.moveplaykids.ui.components.CameraPreviewView
 import com.moveplaykids.ui.components.KidsActionButton
@@ -39,6 +39,9 @@ fun RunnerGameScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { viewModel.startGame() }
+    DisposableEffect(Unit) {
+        onDispose { viewModel.pauseGame() }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         // Arka kamera — vücut hareketi takibi

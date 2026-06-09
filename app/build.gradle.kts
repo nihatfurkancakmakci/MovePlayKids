@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "com.moveplaykids"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.moveplaykids"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -106,7 +106,7 @@ dependencies {
     // Gson
     implementation(libs.gson)
 
-    // Google ML Kit — nesne tespiti (hyphenated libs → string notation)
-    implementation("com.google.mlkit:object-detection:17.0.2")
-    implementation("com.google.mlkit:image-labeling:17.0.9")
+    // Google ML Kit — nesne tespiti
+    implementation(libs.mlkit.`object`.detection)
+    implementation(libs.mlkit.image.labeling)
 }

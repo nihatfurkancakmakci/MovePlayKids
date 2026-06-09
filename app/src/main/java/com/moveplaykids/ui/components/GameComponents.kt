@@ -1,8 +1,15 @@
 package com.moveplaykids.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +40,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -67,6 +76,20 @@ fun KidsActionButton(
     )
 
     val context = androidx.compose.ui.platform.LocalContext.current
+    val infiniteTransition = rememberInfiniteTransition(label = "button_idle")
+    val idleScale by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.025f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1250),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "button_idle_scale",
+    )
+    val animatedColor by animateColorAsState(
+        targetValue = if (enabled) color else Color(0xFFB0BEC5),
+        label = "button_color",
+    )
 
     Button(
         onClick = {
@@ -78,12 +101,29 @@ fun KidsActionButton(
         },
         modifier = modifier
             .heightIn(min = 64.dp)
-            .scale(scale),
+            .scale(scale * idleScale)
+            .shadow(10.dp, RoundedCornerShape(32.dp), clip = false)
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        animatedColor.copy(alpha = 0.98f),
+                        animatedColor.copy(alpha = 0.78f),
+                        SunYellow.copy(alpha = 0.40f),
+                    ),
+                ),
+                RoundedCornerShape(32.dp),
+            )
+            .border(2.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(32.dp)),
         interactionSource = interactionSource,
         enabled = enabled,
-        colors = ButtonDefaults.buttonColors(containerColor = color),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color.Transparent,
+            disabledContainerColor = Color.Transparent,
+            contentColor = Color.White,
+            disabledContentColor = Color.White.copy(alpha = 0.65f),
+        ),
         shape = RoundedCornerShape(32.dp),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
     ) {
         icon?.let {
             Icon(it, contentDescription = null, modifier = Modifier.size(28.dp))
@@ -181,6 +221,16 @@ fun MenuCard(
         animationSpec = spring(dampingRatio = 0.5f, stiffness = 400f),
         label = "card_scale",
     )
+    val infiniteTransition = rememberInfiniteTransition(label = "menu_idle")
+    val bob by infiniteTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = 1.035f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1400),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "menu_bob",
+    )
     val haptic = LocalHapticFeedback.current
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -193,26 +243,49 @@ fun MenuCard(
             onClick()
         },
         modifier = modifier
-            .scale(scale)
+            .scale(scale * bob)
             .height(130.dp),
         interactionSource = interactionSource,
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = color),
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 14.dp),
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.radialGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.42f),
+                            color.copy(alpha = 0.82f),
+                            color,
+                        ),
+                    ),
+                ),
         ) {
-            Text(icon, fontSize = 44.sp)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
-                textAlign = TextAlign.Center,
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+                    .size(24.dp)
+                    .background(Color.White.copy(alpha = 0.28f), RoundedCornerShape(50)),
             )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(icon, fontSize = 46.sp, modifier = Modifier.scale(bob))
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color.White,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

@@ -24,7 +24,7 @@ object DatabaseModule {
             MovePlayDatabase::class.java,
             "moveplay_db",
         )
-            .fallbackToDestructiveMigration()
+            .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 
     @Provides

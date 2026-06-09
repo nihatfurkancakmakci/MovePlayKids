@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="coral">#FFFF6B6B</color>
-    <color name="turquoise">#FF4ECDC4</color>
-    <color name="sun_yellow">#FFFFE66D</color>
-    <color name="mint_green">#FF95E1D3</color>
-    <color name="dark_navy">#FF2C3E50</color>
     <color name="ice_blue">#FFE8F4FD</color>
-    <color name="balloon_blue">#FF64B5F6</color>
-    <color name="balloon_gold">#FFFFD700</color>
-    <color name="balloon_purple">#FFE040FB</color>
-    <color name="bomb_black">#FF212121</color>
 </resources>

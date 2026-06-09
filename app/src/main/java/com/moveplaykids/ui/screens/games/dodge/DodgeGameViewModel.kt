@@ -4,6 +4,7 @@ import androidx.camera.core.ImageProxy
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.moveplaykids.data.repository.GameSessionRepository
 import com.moveplaykids.domain.model.LeanDirection
 import com.moveplaykids.game.engine.GameLoop
 import com.moveplaykids.ml.MLManager
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.random.Random
 
@@ -52,6 +54,7 @@ class DodgeGameViewModel @Inject constructor(
     private val mlManager: MLManager,
     private val soundManager: SoundManager,
     private val musicManager: MusicManager,
+    private val sessionRepository: GameSessionRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(DodgeGameState())
@@ -61,6 +64,7 @@ class DodgeGameViewModel @Inject constructor(
     private var screenWidth  = 1080f
     private var screenHeight = 1920f
     private var lastSpawnMs  = 0L
+    private var hasSavedSession = false
 
     init {
         // MediaPipe PoseLandmarker → omuz eğimi → karakter yönlendirme
@@ -90,6 +94,7 @@ class DodgeGameViewModel @Inject constructor(
 
     fun startGame() {
         lastSpawnMs = 0L
+        hasSavedSession = false
         _state.value = DodgeGameState(isRunning = true)
         mlManager.startPoseMode()
         gameLoop.start(viewModelScope)
@@ -98,6 +103,7 @@ class DodgeGameViewModel @Inject constructor(
 
     fun pauseGame() {
         gameLoop.stop()
+        musicManager.pause()
         _state.update { it.copy(isRunning = false) }
     }
 
@@ -154,7 +160,24 @@ class DodgeGameViewModel @Inject constructor(
             )
         }
 
-        if (lives <= 0) gameLoop.stop()
+        if (lives <= 0) {
+            gameLoop.stop()
+            musicManager.stop()
+            saveGameSession(score = _state.value.score, durationMs = elapsed)
+        }
+    }
+
+    private fun saveGameSession(score: Int, durationMs: Long) {
+        if (hasSavedSession) return
+        hasSavedSession = true
+        viewModelScope.launch {
+            sessionRepository.saveSession(
+                gameId = "dodge_game",
+                score = score,
+                durationMs = durationMs,
+                difficultyLevel = 1,
+            )
+        }
     }
 
     private fun spawnObstacle(): Obstacle {

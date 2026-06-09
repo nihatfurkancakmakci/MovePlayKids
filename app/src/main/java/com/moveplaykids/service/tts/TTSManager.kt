@@ -1,6 +1,8 @@
 package com.moveplaykids.service.tts
 
 import android.content.Context
+import android.content.Intent
+import android.media.AudioAttributes
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -18,65 +20,117 @@ import kotlin.coroutines.resume
 
 enum class SpeechMode { NORMAL, EXCITED, CALM }
 
+enum class VoiceDataStatus {
+    READY,
+    NEEDS_DOWNLOAD,
+    LOW_QUALITY_ONLY,
+    NOT_INITIALIZED,
+}
+
 @Singleton
 class TTSManager @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : TextToSpeech.OnInitListener {
 
     private var tts: TextToSpeech? = null
+    private var isEnabled: Boolean = true
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
 
+    private val _voiceDataStatus = MutableStateFlow(VoiceDataStatus.NOT_INITIALIZED)
+    val voiceDataStatus: StateFlow<VoiceDataStatus> = _voiceDataStatus.asStateFlow()
+
+    private val _selectedVoiceName = MutableStateFlow<String?>("Yuksek kaliteli Turkce ses")
+    val selectedVoiceName: StateFlow<String?> = _selectedVoiceName.asStateFlow()
+
     init {
-        tts = TextToSpeech(context, this)
+        tts = TextToSpeech(context, this, GOOGLE_TTS_ENGINE)
     }
 
     override fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
-            val result = tts?.setLanguage(Locale("tr", "TR"))
-            val ok = result != TextToSpeech.LANG_MISSING_DATA &&
-                     result != TextToSpeech.LANG_NOT_SUPPORTED
-            if (ok) {
-                selectBestVoice()   // En kaliteli Türkçe sesi seç
-                _isReady.value = true
-            }
+        if (status != TextToSpeech.SUCCESS) return
+
+        val result = tts?.setLanguage(Locale.forLanguageTag("tr-TR"))
+        val ok = result != TextToSpeech.LANG_MISSING_DATA &&
+            result != TextToSpeech.LANG_NOT_SUPPORTED
+
+        if (ok) {
+            selectBestTurkishVoice()
+            configureAudioAttributes()
+            _isReady.value = true
+        } else {
+            _voiceDataStatus.value = VoiceDataStatus.NEEDS_DOWNLOAD
         }
     }
 
-    /**
-     * En kaliteli Türkçe sesi seç.
-     * Öncelik: çocuk/kadın sesi > ağ sesi > yüksek kalite yerel ses.
-     * Eğer ağ sesi varsa (Google Cloud TTS), onu seçer — çok daha doğal.
-     */
-    private fun selectBestVoice() {
+    private fun selectBestTurkishVoice() {
         val voices = tts?.voices ?: return
-        val turkishVoices = voices.filter { it.locale.language == "tr" }
-        if (turkishVoices.isEmpty()) return
-
-        // Kalite skoru: çocuk/kadın sesi bonus + ağ sesi bonus + kalite
-        val best = turkishVoices.maxByOrNull { voice ->
-            val name = voice.name.lowercase()
-            // Çocuk veya kadın sesi tercih et
-            val childBonus = when {
-                "child" in name || "kid" in name -> 5000
-                "female" in name || "kadın" in name || "-e" in name || "-c" in name || "-a" in name -> 3000
-                else -> 0
-            }
-            val networkBonus = if (voice.isNetworkConnectionRequired) 1000 else 0
-            childBonus + networkBonus + voice.quality
+        val turkishVoices = voices.filter { voice ->
+            voice.locale.language.equals("tr", ignoreCase = true) &&
+                !voice.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
         }
-        best?.let { tts?.voice = it }
+
+        if (turkishVoices.isEmpty()) {
+            _voiceDataStatus.value = VoiceDataStatus.NEEDS_DOWNLOAD
+            return
+        }
+
+        val best = turkishVoices.maxByOrNull { voice ->
+            val qualityScore = voice.quality * 200
+            val offlineBonus = if (voice.isNetworkConnectionRequired) 0 else 4000
+            qualityScore + offlineBonus
+        }
+
+        best?.let { voice ->
+            tts?.voice = voice
+            _selectedVoiceName.value = voice.name
+            _voiceDataStatus.value = when {
+                !voice.isNetworkConnectionRequired && voice.quality >= Voice.QUALITY_HIGH -> VoiceDataStatus.READY
+                !voice.isNetworkConnectionRequired -> VoiceDataStatus.LOW_QUALITY_ONLY
+                else -> VoiceDataStatus.NEEDS_DOWNLOAD
+            }
+        }
     }
 
-    // ── Temel konuşma ─────────────────────────────────────────────────────────
+    private fun configureAudioAttributes() {
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        tts?.setAudioAttributes(attrs)
+    }
+
+    fun hasHighQualityOfflineVoice(): Boolean = _voiceDataStatus.value == VoiceDataStatus.READY
+
+    fun requestVoiceDataDownload(): Boolean =
+        startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
+
+    fun openTTSSettings(): Boolean =
+        startActivity(Intent(ACTION_TTS_SETTINGS))
+
+    fun reinitialize() {
+        shutdown()
+        _voiceDataStatus.value = VoiceDataStatus.NOT_INITIALIZED
+        _selectedVoiceName.value = null
+        tts = TextToSpeech(context, this, GOOGLE_TTS_ENGINE)
+    }
+
+    fun ensureVoiceDataAvailable() {
+        if (tts == null) reinitialize()
+    }
+
+    fun setEnabled(enabled: Boolean) {
+        isEnabled = enabled
+        if (!enabled) stop()
+    }
 
     fun speak(
         text: String,
         mode: SpeechMode = SpeechMode.NORMAL,
         queueMode: Int = TextToSpeech.QUEUE_FLUSH,
     ) {
-        if (!_isReady.value) return
+        if (!isEnabled || !_isReady.value) return
         applyMode(mode)
         tts?.speak(text, queueMode, Bundle(), UUID.randomUUID().toString())
     }
@@ -84,61 +138,66 @@ class TTSManager @Inject constructor(
     fun speakQueue(text: String, mode: SpeechMode = SpeechMode.NORMAL) =
         speak(text, mode, TextToSpeech.QUEUE_ADD)
 
-    /**
-     * Konuş — cümle tamamen bitene kadar bekle, sonra devam et.
-     * Bu fonksiyon sayesinde açıklama yarıda kesilmez.
-     * suspend fonksiyon: viewModelScope.launch { } içinde kullan.
-     */
     suspend fun speakAndAwait(text: String, mode: SpeechMode = SpeechMode.NORMAL) {
-        if (!_isReady.value) return
+        if (!isEnabled || !_isReady.value) return
         applyMode(mode)
         val utteranceId = UUID.randomUUID().toString()
 
         suspendCancellableCoroutine { cont ->
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(id: String?) {}
+                override fun onStart(id: String?) = Unit
+
                 override fun onDone(id: String?) {
                     if (id == utteranceId && cont.isActive) cont.resume(Unit)
                 }
+
                 @Deprecated("Deprecated in Java")
                 override fun onError(id: String?) {
                     if (id == utteranceId && cont.isActive) cont.resume(Unit)
                 }
+
                 override fun onError(id: String?, errorCode: Int) {
                     if (id == utteranceId && cont.isActive) cont.resume(Unit)
                 }
             })
             tts?.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
-
             cont.invokeOnCancellation { tts?.stop() }
         }
     }
 
-    // ── Yardımcılar ──────────────────────────────────────────────────────────
+    fun isSpeaking(): Boolean = tts?.isSpeaking == true
 
-    /**
-     * Ses ayarları:
-     * - Aşırı yüksek pitch veya düşük speed robotik yapar.
-     * - Pitch 1.1f - 1.15f çocuksu/genç ton hissi için idealdir, çok abartılmaz.
-     * - Speed 1.0f - 1.05f akıcı, normal bir konuşma sağlar.
-     */
-    private fun applyMode(mode: SpeechMode) {
-        val (pitch, speed) = when (mode) {
-            SpeechMode.EXCITED -> 1.15f to 1.05f   // Hafif daha ince ve akıcı
-            SpeechMode.NORMAL  -> 1.10f to 1.0f    // Normal doğal hız
-            SpeechMode.CALM    -> 1.05f to 0.95f   // Sakin, biraz yavaşlatılmış ama akıcı
-        }
-        tts?.setPitch(pitch)
-        tts?.setSpeechRate(speed)
+    fun stop() {
+        tts?.stop()
     }
-
-    fun isSpeaking() = tts?.isSpeaking == true
-    fun stop()       = tts?.stop()
 
     fun shutdown() {
         tts?.stop()
         tts?.shutdown()
         tts = null
         _isReady.value = false
+    }
+
+    private fun applyMode(mode: SpeechMode) {
+        val (pitch, speed) = when (mode) {
+            SpeechMode.EXCITED -> 1.05f to 1.02f
+            SpeechMode.NORMAL -> 1.00f to 0.95f
+            SpeechMode.CALM -> 0.97f to 0.88f
+        }
+        tts?.setPitch(pitch)
+        tts?.setSpeechRate(speed)
+    }
+
+    private fun startActivity(intent: Intent): Boolean = try {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        true
+    } catch (_: Exception) {
+        false
+    }
+
+    companion object {
+        private const val GOOGLE_TTS_ENGINE = "com.google.android.tts"
+        private const val ACTION_TTS_SETTINGS = "com.android.settings.TTS_SETTINGS"
     }
 }

@@ -196,6 +196,32 @@ dependencies {
 
 ---
 
+## Faz 4B: Sunum Sonrası 200 Nesneli Özel Model
+
+Hazır model ve ImageNet/COCO etiketleri; cüzdan, priz, çöp kutusu, kalem kutusu gibi günlük nesneleri kesin tanımak için yeterli değildir. Bu fazın hedefi, uygulamadaki 200 Türkçe nesne kataloğu ile birebir eşleşen özel bir on-device model üretmektir.
+
+### Görevler
+
+| # | Görev | Detay |
+|---|-------|-------|
+| 4B.1 | 200 nesne sınıf listesini dondur | `objects.json` + `docs/CHILD_OBJECT_CATALOG.md` kaynak kabul edilir |
+| 4B.2 | Veri toplama klasörü | Her sınıf için `dataset/<label>/` yapısı |
+| 4B.3 | Fotoğraf hedefi | Nesne başı 50-100 fotoğraf; farklı ışık, açı, mesafe ve arka plan |
+| 4B.4 | Tehlikeli nesne protokolü | Bıçak, priz, deterjan, ilaç, ocak gibi nesneler sadece yetişkin kontrollü veri |
+| 4B.5 | Etiketleme | Detection için bounding box; classification için klasör etiketi |
+| 4B.6 | İlk model | MobileNetV3/EfficientNet-Lite tabanlı 200 sınıflı classifier |
+| 4B.7 | İkinci model | EfficientDet-Lite0 veya YOLO nano TFLite detector |
+| 4B.8 | Android entegrasyon | `household_objects_200.tflite` asset; GPU/CPU fallback |
+| 4B.9 | Karışma matrisi | Laptop/kişi, cüzdan/masa, priz/duvar gibi karışan sınıflar için test seti |
+| 4B.10 | Kabul kriteri | Sunum nesnelerinde ilk 3 tahminde doğru etiket; kritik nesnelerde yanlış güven < %30 |
+
+### Çıktı
+- 200 nesneyi uygulama kataloğundaki Türkçe adlarla eşleştiren özel TFLite model
+- Karışan nesne raporu ve test görselleri
+- Offline çalışan, cihaz içinde inference yapan model akışı
+
+---
+
 ## Faz 5: Şut Çekme Oyunu + Engelden Kaçma (Sprint 10 — 1.5 hafta)
 
 ### Görevler
